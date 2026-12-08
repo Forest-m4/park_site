@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-park}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-park_password}
+      POSTGRES_DB: ${DB_NAME:-park_site}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-park} -d ${DB_NAME:-park_site}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db          # внутри сети compose база доступна по имени сервиса
+      DB_PORT: "5432"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/code/app            # правки кода подхватываются без пересборки
+      - uploads:/code/uploads
+    # режим разработки: автоперезапуск при изменении файлов
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"]
+
+volumes:
+  pgdata:
+  uploads:
