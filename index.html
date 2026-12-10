@@ -1,0 +1,3496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Парк имени В. Г. Белинского — Пенза | Центральный парк культуры и отдыха</title>
+  <meta name="description" content="Пензенский центральный парк культуры и отдыха имени В. Г. Белинского. Аттракционы, интерактивная карта, афиша мероприятий, Карта гостя и пять городских пространств." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --bg-alt: #EDE7DA;
+      --surface: #FFFFFF;
+      --surface-tint: #FBF9F5;
+
+      --forest-950: #0D2017;
+      --forest-900: #142E22;
+      --forest-800: #1C402F;
+      --forest-700: #22543D;
+      --forest-500: #2E7352;
+      --sage: #DCE5DC;
+      --sage-soft: #EBF1EB;
+
+      --terracotta: #C85A32;
+      --terracotta-dark: #A94724;
+      --gold: #D59A38;
+      --gold-soft: #F3E5C3;
+
+      --ink: #14221B;
+      --ink-muted: #505F57;
+      --ink-soft: #7B8881;
+
+      --border: rgba(20, 34, 27, 0.10);
+      --border-strong: rgba(20, 34, 27, 0.18);
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-xl: 32px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 10px rgba(14, 34, 25, 0.05);
+      --shadow-md: 0 12px 32px rgba(14, 34, 25, 0.08);
+      --shadow-lg: 0 24px 60px rgba(14, 34, 25, 0.14);
+
+      --container: 1280px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest-700);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background: var(--terracotta);
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--forest-700);
+      font-weight: 500;
+    }
+
+    .section-lead {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+      line-height: 1.65;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .section-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 0.93rem;
+      font-weight: 600;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--forest-900);
+      color: #F6F3EC;
+      box-shadow: 0 8px 22px rgba(20, 46, 34, 0.20);
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-700);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(20, 46, 34, 0.26);
+    }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(200, 90, 50, 0.28);
+    }
+
+    .btn-terracotta:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-cream {
+      background: #F6F3EC;
+      color: var(--forest-950);
+    }
+
+    .btn-cream:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--forest-900);
+      color: #F6F3EC;
+      border-color: var(--forest-900);
+    }
+
+    
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      padding: 14px 0;
+      background: rgba(246, 243, 236, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s var(--ease);
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 8px 28px rgba(14, 34, 25, 0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--forest-900);
+      color: #F6F3EC;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(20, 46, 34, 0.18);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(20, 46, 34, 0.06);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--sage-soft);
+      color: var(--forest-800);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22A055;
+      box-shadow: 0 0 0 3px rgba(34, 160, 85, 0.2);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-tint);
+      color: var(--ink);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--forest-900);
+      color: #F6F3EC;
+      border-color: var(--forest-900);
+    }
+
+    .header-cta {
+      padding: 10px 18px;
+      font-size: 0.88rem;
+    }
+
+    .burger-btn {
+      display: none;
+    }
+
+    
+    .hero-section {
+      padding: 22px 0 44px;
+    }
+
+    .hero-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      min-height: 610px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--forest-950);
+      box-shadow: var(--shadow-lg);
+      isolation: isolate;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      z-index: -2;
+      transform: scale(1.02);
+      transition: transform 8s var(--ease);
+    }
+
+    .hero-frame:hover .hero-bg {
+      transform: scale(1.05);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(13, 32, 23, 0.56) 0%, rgba(13, 32, 23, 0.22) 38%, rgba(13, 32, 23, 0.72) 78%, rgba(13, 32, 23, 0.90) 100%),
+        linear-gradient(90deg, rgba(13, 32, 23, 0.72) 0%, rgba(13, 32, 23, 0.28) 55%, rgba(13, 32, 23, 0.08) 100%);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 36px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(246, 243, 236, 0.14);
+      border: 1px solid rgba(246, 243, 236, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #F6F3EC;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .hero-chip.season {
+      background: rgba(200, 90, 50, 0.86);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-body {
+      padding: 46px 36px 32px;
+      max-width: 780px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 6.3vw, 5.15rem);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: #FDFBF7;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: #F5D59B;
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.4vw, 1.14rem);
+      line-height: 1.6;
+      color: rgba(246, 243, 236, 0.88);
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-info-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(246, 243, 236, 0.16);
+      background: rgba(13, 32, 23, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .hero-info-cell {
+      padding: 20px 28px;
+      border-right: 1px solid rgba(246, 243, 236, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-info-cell:last-child {
+      border-right: none;
+    }
+
+    .hero-info-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(246, 243, 236, 0.62);
+    }
+
+    .hero-info-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FDFBF7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-info-note {
+      font-size: 12.5px;
+      color: rgba(246, 243, 236, 0.74);
+    }
+
+    
+    .spaces-bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .space-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 290px;
+      padding: 26px;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .space-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .space-card.span-7 { grid-column: span 7; min-height: 360px; }
+    .space-card.span-5 { grid-column: span 5; min-height: 360px; }
+    .space-card.span-4 { grid-column: span 4; min-height: 280px; }
+
+    .space-card.has-photo {
+      color: #FDFBF7;
+      border: none;
+    }
+
+    .space-card.has-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .space-card.has-photo:hover img {
+      transform: scale(1.06);
+    }
+
+    .space-card.has-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 32, 23, 0.08) 0%, rgba(13, 32, 23, 0.35) 45%, rgba(13, 32, 23, 0.88) 100%);
+    }
+
+    .space-card-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .space-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(246, 243, 236, 0.18);
+      backdrop-filter: blur(8px);
+      color: #FDFBF7;
+      margin-bottom: 4px;
+    }
+
+    .space-card.light-card {
+      background: var(--bg-alt);
+      justify-content: space-between;
+    }
+
+    .space-card.light-card .space-tag {
+      background: var(--surface);
+      color: var(--forest-800);
+    }
+
+    .space-card.dark-card {
+      background: var(--forest-900);
+      color: #F6F3EC;
+      justify-content: space-between;
+      border-color: rgba(246, 243, 236, 0.12);
+    }
+
+    .space-card.dark-card .space-tag {
+      background: rgba(213, 154, 56, 0.22);
+      color: #F5D59B;
+    }
+
+    .space-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.08;
+    }
+
+    .space-card.span-7 .space-title {
+      font-size: 2.35rem;
+    }
+
+    .space-desc {
+      font-size: 0.93rem;
+      opacity: 0.88;
+      max-width: 460px;
+      line-height: 1.5;
+    }
+
+    .space-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .space-card.light-card .space-meta {
+      border-top-color: var(--border);
+      color: var(--ink-muted);
+    }
+
+    .space-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s var(--ease), background 0.25s;
+    }
+
+    .space-card.light-card .space-arrow {
+      background: var(--forest-900);
+      color: #F6F3EC;
+    }
+
+    .space-card:hover .space-arrow {
+      transform: translate(3px, -3px);
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    
+    .attractions-section {
+      background: var(--surface-tint);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--forest-700);
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--forest-900);
+      border-color: var(--forest-900);
+      color: #F6F3EC;
+    }
+
+    .attractions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .ride-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s;
+      position: relative;
+    }
+
+    .ride-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(34, 84, 61, 0.28);
+    }
+
+    .ride-card.in-plan {
+      border-color: var(--forest-700);
+      background: #F4F9F5;
+    }
+
+    .ride-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .ride-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--bg);
+      color: var(--forest-800);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .ride-badges {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-year {
+      background: var(--sage-soft);
+      color: var(--forest-800);
+    }
+
+    .badge-season {
+      background: #FBF1E3;
+      color: #9A5B13;
+    }
+
+    .badge-new {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .ride-name {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .ride-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .ride-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ride-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ride-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ride-price span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .ride-add-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: all 0.2s var(--ease);
+    }
+
+    .ride-add-btn:hover {
+      background: var(--forest-900);
+      color: #F6F3EC;
+      border-color: var(--forest-900);
+    }
+
+    .ride-card.in-plan .ride-add-btn {
+      background: var(--forest-700);
+      border-color: var(--forest-700);
+      color: #FFFFFF;
+    }
+
+    
+    .map-shell {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .map-canvas-wrap {
+      position: relative;
+      background: #E8EFE6;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 490px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .map-legend {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: calc(100% - 36px);
+    }
+
+    .map-legend-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(14, 34, 25, 0.08);
+      transition: all 0.2s;
+    }
+
+    .map-legend-btn:hover,
+    .map-legend-btn.active {
+      background: var(--forest-900);
+      color: #F6F3EC;
+      border-color: var(--forest-900);
+    }
+
+    .park-svg {
+      width: 100%;
+      height: 100%;
+      min-height: 490px;
+      display: block;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.25s var(--ease);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .map-pin:hover {
+      transform: scale(1.16);
+    }
+
+    .map-pin.active .pin-ring {
+      opacity: 0.4;
+      animation: pinPulse 1.8s infinite;
+    }
+
+    .map-pin.active .pin-core {
+      fill: #C85A32;
+    }
+
+    @keyframes pinPulse {
+      0% { transform: scale(1); opacity: 0.55; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .map-pin .pin-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+    }
+
+    .map-detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .map-detail-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .map-zone-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--terracotta);
+    }
+
+    .map-detail-title {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .map-detail-desc {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .map-detail-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .map-stat-box {
+      background: var(--bg);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+    }
+
+    .map-stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+
+    .map-stat-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .map-nearby {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .map-nearby-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .map-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .map-tag {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--sage-soft);
+      color: var(--forest-800);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    
+    .events-tabs {
+      display: inline-flex;
+      background: var(--bg-alt);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .tab-btn.active {
+      background: var(--forest-900);
+      color: #F6F3EC;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+    }
+
+    .event-featured {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 34px;
+      color: #FDFBF7;
+      cursor: pointer;
+    }
+
+    .event-featured img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .event-featured:hover img {
+      transform: scale(1.05);
+    }
+
+    .event-featured::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 32, 23, 0.12) 0%, rgba(13, 32, 23, 0.45) 45%, rgba(13, 32, 23, 0.92) 100%);
+    }
+
+    .event-featured-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .event-date-pill {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .event-featured-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.06;
+    }
+
+    .event-featured-desc {
+      font-size: 0.96rem;
+      color: rgba(246, 243, 236, 0.88);
+      max-width: 480px;
+    }
+
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .event-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .event-row:hover {
+      transform: translateX(4px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--forest-700);
+    }
+
+    .event-date-box {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .event-day {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--forest-900);
+      white-space: nowrap;
+    }
+
+    .event-month {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+      margin-top: 3px;
+    }
+
+    .event-row-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--forest-700);
+      margin-bottom: 4px;
+    }
+
+    .event-row-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .event-row-sub {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+    }
+
+    .event-row-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--ink-muted);
+      transition: all 0.2s;
+    }
+
+    .event-row:hover .event-row-arrow {
+      background: var(--forest-900);
+      color: #F6F3EC;
+      border-color: var(--forest-900);
+    }
+
+    
+    .guest-card-wrap {
+      background: var(--forest-900);
+      color: #F6F3EC;
+      border-radius: var(--radius-xl);
+      padding: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .guest-card-wrap::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(213, 154, 56, 0.16) 0%, rgba(213, 154, 56, 0) 70%);
+      top: -180px;
+      right: -120px;
+      pointer-events: none;
+    }
+
+    .card-stage {
+      perspective: 1100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .physical-card {
+      width: 100%;
+      max-width: 410px;
+      aspect-ratio: 1.586 / 1;
+      border-radius: 22px;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 85% 18%, rgba(213, 154, 56, 0.34), transparent 48%),
+        linear-gradient(135deg, #1B4632 0%, #0E261B 58%, #183A2A 100%);
+      border: 1px solid rgba(245, 213, 155, 0.34);
+      box-shadow: 0 28px 56px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transform: rotateY(-6deg) rotateX(4deg);
+      transition: transform 0.5s var(--ease);
+    }
+
+    .physical-card:hover {
+      transform: rotateY(0deg) rotateX(0deg) translateY(-4px);
+    }
+
+    .card-leaf-wm {
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      width: 190px;
+      height: 190px;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .card-brand-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #F5D59B;
+    }
+
+    .card-title-big {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: #FDFBF7;
+      margin-top: 2px;
+    }
+
+    .card-chip {
+      width: 42px;
+      height: 30px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #F5D59B, #B8832A);
+      opacity: 0.9;
+    }
+
+    .card-balance-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .card-balance-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(246, 243, 236, 0.65);
+      margin-bottom: 2px;
+    }
+
+    .card-balance-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #FDFBF7;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .card-bonus-tag {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 213, 155, 0.18);
+      border: 1px solid rgba(245, 213, 155, 0.34);
+      color: #F5D59B;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card-perks-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12.5px;
+      color: rgba(246, 243, 236, 0.72);
+    }
+
+    .guest-card-copy .eyebrow {
+      color: #F5D59B;
+    }
+
+    .guest-card-copy .section-title {
+      color: #FDFBF7;
+      margin: 12px 0 14px;
+    }
+
+    .guest-card-copy .section-title em {
+      color: #F5D59B;
+    }
+
+    .guest-card-text {
+      color: rgba(246, 243, 236, 0.8);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
+    .topup-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: rgba(246, 243, 236, 0.65);
+      margin-bottom: 10px;
+    }
+
+    .topup-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .topup-btn {
+      padding: 13px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(246, 243, 236, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: #F6F3EC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .topup-btn strong {
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topup-btn span {
+      font-size: 11px;
+      color: #F5D59B;
+      font-weight: 600;
+    }
+
+    .topup-btn:hover {
+      border-color: rgba(245, 213, 155, 0.55);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .topup-btn.active {
+      background: #F6F3EC;
+      color: var(--forest-950);
+      border-color: #F6F3EC;
+    }
+
+    .topup-btn.active span {
+      color: var(--terracotta);
+    }
+
+    .topup-summary {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .topup-summary-note {
+      font-size: 0.9rem;
+      color: rgba(246, 243, 236, 0.86);
+    }
+
+    .topup-summary-note strong {
+      color: #F5D59B;
+    }
+
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      grid-template-rows: 260px 260px;
+      gap: 18px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--forest-900);
+    }
+
+    .gallery-item.tall {
+      grid-row: span 2;
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 22px;
+      background: linear-gradient(180deg, transparent 0%, rgba(13, 32, 23, 0.86) 100%);
+      color: #FDFBF7;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .gallery-caption strong {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.15;
+    }
+
+    .gallery-caption span {
+      font-size: 12.5px;
+      color: rgba(246, 243, 236, 0.78);
+    }
+
+    
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .acc-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .acc-item.open {
+      border-color: var(--forest-700);
+    }
+
+    .acc-trigger {
+      width: 100%;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .acc-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease), background 0.2s;
+    }
+
+    .acc-item.open .acc-icon {
+      transform: rotate(45deg);
+      background: var(--forest-900);
+      color: #F6F3EC;
+    }
+
+    .acc-panel {
+      display: none;
+      padding: 0 24px 22px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .acc-item.open .acc-panel {
+      display: block;
+    }
+
+    .reception-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .reception-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .contact-item span {
+      color: var(--ink-soft);
+    }
+
+    .contact-item strong {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    
+    .site-footer {
+      background: var(--forest-950);
+      color: rgba(246, 243, 236, 0.78);
+      padding: 72px 0 92px;
+      margin-top: 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(246, 243, 236, 0.12);
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #FDFBF7;
+      margin-bottom: 12px;
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      max-width: 340px;
+      margin-bottom: 20px;
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #F5D59B;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #FDFBF7;
+    }
+
+    .gov-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(246, 243, 236, 0.10);
+    }
+
+    .gov-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(246, 243, 236, 0.14);
+      font-size: 12px;
+      color: rgba(246, 243, 236, 0.68);
+      transition: all 0.2s;
+    }
+
+    .gov-pill:hover {
+      border-color: rgba(246, 243, 236, 0.36);
+      color: #FDFBF7;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 24px;
+      font-size: 13px;
+      color: rgba(246, 243, 236, 0.56);
+    }
+
+    
+    .planner-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(130%);
+      z-index: 95;
+      background: var(--forest-950);
+      color: #FDFBF7;
+      border: 1px solid rgba(245, 213, 155, 0.3);
+      border-radius: var(--radius-pill);
+      padding: 10px 12px 10px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
+      transition: transform 0.38s var(--ease);
+      max-width: calc(100vw - 32px);
+    }
+
+    .planner-bar.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .planner-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .planner-bar-info strong {
+      color: #F5D59B;
+      font-variant-numeric: tabular-nums;
+    }
+
+    
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(13, 32, 23, 0.62);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: modalIn 0.28s var(--ease);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .modal-close:hover {
+      background: var(--forest-900);
+      color: #F6F3EC;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      padding-right: 36px;
+      line-height: 1.1;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-tint);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--forest-700);
+      background: #FFFFFF;
+    }
+
+    .search-results {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .search-result-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: background 0.15s;
+    }
+
+    .search-result-item:hover {
+      background: var(--sage-soft);
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    
+    .toast {
+      position: fixed;
+      top: 84px;
+      right: 24px;
+      z-index: 150;
+      background: var(--forest-900);
+      color: #FDFBF7;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transform: translateY(-20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s var(--ease);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: var(--forest-950);
+      color: #FDFBF7;
+      padding: 28px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .mobile-nav a {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #FDFBF7;
+    }
+
+    
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    
+    @media (max-width: 1120px) {
+      .attractions-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero-info-strip { grid-template-columns: repeat(2, 1fr); }
+      .hero-info-cell:nth-child(2) { border-right: none; }
+      .hero-info-cell:nth-child(1), .hero-info-cell:nth-child(2) {
+        border-bottom: 1px solid rgba(246, 243, 236, 0.12);
+      }
+      .guest-card-wrap { grid-template-columns: 1fr; padding: 40px 32px; }
+      .map-shell { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 880px) {
+      .nav-links, .status-pill, .header-cta { display: none; }
+      .burger-btn { display: grid; }
+      .space-card.span-7, .space-card.span-5, .space-card.span-4 {
+        grid-column: span 12;
+        min-height: 280px;
+      }
+      .attractions-grid { grid-template-columns: repeat(2, 1fr); }
+      .events-grid, .guide-grid { grid-template-columns: 1fr; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item.tall, .gallery-item.wide {
+        grid-row: span 1;
+        grid-column: span 2;
+        height: 260px;
+      }
+      .gallery-item { height: 220px; }
+      .topup-options { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      section { padding: 60px 0; }
+      .hero-frame { min-height: 540px; border-radius: 22px; }
+      .hero-top, .hero-body { padding-left: 22px; padding-right: 22px; }
+      .hero-info-strip { grid-template-columns: 1fr; }
+      .hero-info-cell { border-right: none; border-bottom: 1px solid rgba(246, 243, 236, 0.12); padding: 15px 22px; }
+      .attractions-grid { grid-template-columns: 1fr; }
+      .event-row { grid-template-columns: 64px 1fr; }
+      .event-row-arrow { display: none; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .guest-card-wrap { padding: 28px 20px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Парк имени В. Г. Белинского">
+        <div class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-9" />
+            <path d="M12 13C7.5 13 4 9.8 4 6.2c0-1 .3-1.9.8-2.6 1.2.4 2.5.3 3.4-.5C9.3 2.1 10.6 1.5 12 1.5s2.7.6 3.8 1.6c.9.8 2.2.9 3.4.5.5.7.8 1.6.8 2.6 0 3.6-3.5 6.8-8 6.8z" />
+            <path d="M12 13l3.2-3.2M12 10.2L9.2 7.5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Парк Белинского</span>
+          <span class="brand-sub">Пенза · осн. 1821</span>
+        </div>
+      </a>
+
+      <nav aria-label="Основная навигация">
+        <ul class="nav-links">
+          <li><a href="#spaces">Территории</a></li>
+          <li><a href="#attractions">Аттракционы</a></li>
+          <li><a href="#park-map">Карта</a></li>
+          <li><a href="#events">Афиша</a></li>
+          <li><a href="#guide">Посетителям</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="status-pill" title="Ежедневный режим работы парка">
+          <span class="status-dot"></span>
+          Открыто · 10:00–19:00
+        </span>
+        <button class="icon-btn" id="openSearchBtn" aria-label="Поиск по сайту" title="Поиск по парку">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a href="#guest-card" class="btn btn-primary header-cta">Карта гостя</a>
+        <button class="icon-btn burger-btn" id="openMenuBtn" aria-label="Открыть меню">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--font-serif);font-size:1.5rem;font-weight:700;">Парк Белинского</span>
+        <button id="closeMenuBtn" class="icon-btn" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">✕</button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="#spaces" class="mobile-link">Территории</a>
+        <a href="#attractions" class="mobile-link">Аттракционы</a>
+        <a href="#park-map" class="mobile-link">Карта парка</a>
+        <a href="#events" class="mobile-link">Афиша и новости</a>
+        <a href="#guest-card" class="mobile-link">Карта гостя</a>
+        <a href="#guide" class="mobile-link">Посетителям</a>
+      </nav>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:20px;font-size:14px;color:rgba(246,243,236,0.75);">
+      <p>г. Пенза, ул. Карла Маркса, 1</p>
+      <p style="margin-top:4px;color:#F5D59B;font-weight:700;">+7 (8412) 688-688 · 10:00–19:00</p>
+    </div>
+  </div>
+
+  <main id="top">
+    
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-frame">
+          <img src="assets/hero-park.jpg" alt="Центральная аллея и карусель в Пензенском парке имени В. Г. Белинского" class="hero-bg" />
+          <div class="hero-scrim"></div>
+
+          <div class="hero-top">
+            <div class="hero-badges">
+              <span class="hero-chip">г. Пенза · ул. Карла Маркса, 1</span>
+              <span class="hero-chip">Основан в 1821 году</span>
+              <span class="hero-chip season">★ Новогодняя программа — старт 20 декабря</span>
+            </div>
+          </div>
+
+          <div class="hero-body">
+            <h1 class="hero-title">
+              Живое сердце Пензы —
+              <em>парк имени В. Г. Белинского</em>
+            </h1>
+            <p class="hero-desc">
+              Более двух столетий истории под сенью вековых дубов: 20+ аттракционов для детей и взрослых, прогулочные аллеи, городские фестивали и пять любимых пространств для отдыха всей семьёй.
+            </p>
+            <div class="hero-ctas">
+              <a href="#attractions" class="btn btn-terracotta">
+                Выбрать аттракционы
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#park-map" class="btn btn-glass">Интерактивная карта</a>
+              <a href="#events" class="btn btn-glass">Афиша декабря</a>
+            </div>
+          </div>
+
+          <div class="hero-info-strip">
+            <div class="hero-info-cell">
+              <span class="hero-info-label">Режим работы</span>
+              <span class="hero-info-value">10:00 — 19:00</span>
+              <span class="hero-info-note">Ежедневно, без выходных</span>
+            </div>
+            <div class="hero-info-cell">
+              <span class="hero-info-label">Вход в парк</span>
+              <span class="hero-info-value">Свободный</span>
+              <span class="hero-info-note">Аттракционы по Карте гостя</span>
+            </div>
+            <div class="hero-info-cell">
+              <span class="hero-info-label">Единая экосистема</span>
+              <span class="hero-info-value">5 территорий</span>
+              <span class="hero-info-note">От центра города до Арбеково</span>
+            </div>
+            <div class="hero-info-cell">
+              <span class="hero-info-label">Справочная служба</span>
+              <a href="tel:+78412688688" class="hero-info-value">+7 (8412) 688-688</a>
+              <span class="hero-info-note">priemnaya_parka@mail.ru</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="spaces">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-left">
+            <span class="eyebrow">Экосистема учреждения</span>
+            <h2 class="section-title">Пять пространств <em>единого парка</em></h2>
+          </div>
+          <p class="section-lead">
+            МАУ «ЦПКиО им. В. Г. Белинского» объединяет главные зелёные маршруты Пензы — от исторической дубравы в центре до спортивной Олимпийской аллеи и Детского парка в Арбеково.
+          </p>
+        </div>
+
+        <div class="spaces-bento reveal">
+          
+          <article class="space-card span-7 has-photo" data-space="belinsky">
+            <img src="assets/hero-park.jpg" alt="Парк имени Белинского" />
+            <div class="space-card-content">
+              <span class="space-tag">Главная площадка · осн. 1821</span>
+              <h3 class="space-title">Парк имени В. Г. Белинского</h3>
+              <p class="space-desc">Исторический центральный парк на холме над городом: вековые дубы, семейные и экстремальные аттракционы, верёвочный парк, сцена для концертов и уютные кофейни.</p>
+              <div class="space-meta">
+                <span>ул. Карла Маркса, 1 · 10:00–19:00</span>
+                <span class="space-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+
+          
+          <article class="space-card span-5 has-photo" data-space="detpark">
+            <img src="assets/attractions.jpg" alt="Детский парк в Арбеково" />
+            <div class="space-card-content">
+              <span class="space-tag">Новинка: VR-аттракцион</span>
+              <h3 class="space-title">Детский парк</h3>
+              <p class="space-desc">Любимое пространство семей в Арбеково: безопасные карусели, игровые площадки, декабрьские праздники и новый аттракцион «Виртуальная реальность».</p>
+              <div class="space-meta">
+                <span>ул. Кронштадтская, 1а · 10:00–19:00</span>
+                <span class="space-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+
+          
+          <article class="space-card span-4 has-photo" data-space="olympic">
+            <img src="assets/olympic-alley.jpg" alt="Олимпийская аллея" />
+            <div class="space-card-content">
+              <span class="space-tag">Спорт и природа</span>
+              <h3 class="space-title">Олимпийская аллея</h3>
+              <p class="space-desc">Главная спортивно-прогулочная артерия города: беговые и велосипедные дорожки летом, ухоженная лыжня и свежий хвойный воздух зимой.</p>
+              <div class="space-meta">
+                <span>Открыта круглосуточно</span>
+                <span class="space-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+
+          
+          <article class="space-card span-4 light-card" data-space="family">
+            <div>
+              <span class="space-tag">Тихий отдых · ГПЗ-24</span>
+              <h3 class="space-title" style="margin-top:12px;">Парк «Семейный»</h3>
+              <p class="space-desc" style="color:var(--ink-muted);margin-top:10px;">
+                Благоустроенные прогулочные дорожки, тень зелёных крон, спокойные зоны отдыха для родителей с колясками и неспешных вечерних прогулок.
+              </p>
+            </div>
+            <div class="space-meta">
+              <span>Благоустроенная территория</span>
+              <span class="space-arrow">↗</span>
+            </div>
+          </article>
+
+          
+          <article class="space-card span-4 dark-card" data-space="tic">
+            <div>
+              <span class="space-tag">Гид по городу</span>
+              <h3 class="space-title" style="margin-top:12px;">ТИЦ Пензы</h3>
+              <p class="space-desc" style="color:rgba(246,243,236,0.78);margin-top:10px;">
+                Туристско-информационный центр: авторские пешие маршруты, карты достопримечательностей Сурского края, помощь гостям города и календарь событий.
+              </p>
+            </div>
+            <div class="space-meta">
+              <span>Экскурсии и маршруты</span>
+              <span class="space-arrow">↗</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="attractions" class="attractions-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-left">
+            <span class="eyebrow">Развлечения и зоны отдыха</span>
+            <h2 class="section-title">Аттракционы <em>для всей семьи</em></h2>
+          </div>
+          <p class="section-lead">
+            Отмечайте понравившиеся аттракционы — мы сразу соберём персональный план прогулки и посчитаем бюджет на Карте гостя.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal">
+          <div class="filter-pills" id="attractionFilters" role="tablist" aria-label="Фильтр аттракционов">
+            <button class="filter-pill active" data-filter="all">Все (12)</button>
+            <button class="filter-pill" data-filter="year">Круглый год</button>
+            <button class="filter-pill" data-filter="kids">Детские</button>
+            <button class="filter-pill" data-filter="family">Семейные</button>
+            <button class="filter-pill" data-filter="extreme">Экстрим</button>
+            <button class="filter-pill" data-filter="active">Активный отдых</button>
+          </div>
+          <div style="font-size:13px;color:var(--ink-soft);font-weight:600;">
+            Оплата единой Картой гостя · действуют льготы
+          </div>
+        </div>
+
+        <div class="attractions-grid reveal" id="attractionsGrid">
+          
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="park-map">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-left">
+            <span class="eyebrow">Навигация по территории</span>
+            <h2 class="section-title">Интерактивная <em>карта парка</em></h2>
+          </div>
+          <p class="section-lead">
+            Нажмите на любую точку на схеме, чтобы узнать время пешком от главного входа на ул. Карла Маркса, режим работы и ближайшие объекты.
+          </p>
+        </div>
+
+        <div class="map-shell reveal">
+          <div class="map-canvas-wrap">
+            <div class="map-legend" id="mapQuickBtns">
+              <button class="map-legend-btn active" data-pin="entrance">Главный вход</button>
+              <button class="map-legend-btn" data-pin="family-zone">Семейные карусели</button>
+              <button class="map-legend-btn" data-pin="extreme">Зона экстрима</button>
+              <button class="map-legend-btn" data-pin="ropes">Верёвочный парк</button>
+              <button class="map-legend-btn" data-pin="stage">Сцена</button>
+              <button class="map-legend-btn" data-pin="alley">Олимпийская аллея</button>
+            </div>
+
+            
+            <svg class="park-svg" viewBox="0 0 760 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема Пензенского парка имени В. Г. Белинского">
+              
+              <rect width="760" height="500" fill="#E3ECE2" />
+              
+              <path d="M-20 420 C140 360, 260 440, 440 380 C590 330, 680 390, 790 340 L790 520 L-20 520 Z" fill="#D5E3D4" />
+              <path d="M-20 130 C160 70, 320 160, 520 90 C630 55, 710 110, 790 80 L790 -20 L-20 -20 Z" fill="#D9E6D8" />
+              
+              <g opacity="0.65">
+                <circle cx="115" cy="150" r="56" fill="#BED3BD" />
+                <circle cx="165" cy="128" r="42" fill="#B2CBB1" />
+                <circle cx="620" cy="140" r="64" fill="#BED3BD" />
+                <circle cx="668" cy="186" r="48" fill="#B2CBB1" />
+                <circle cx="565" cy="395" r="58" fill="#BED3BD" />
+                <circle cx="635" cy="420" r="44" fill="#B2CBB1" />
+                <circle cx="120" cy="385" r="50" fill="#BED3BD" />
+                <circle cx="340" cy="95" r="44" fill="#C4D8C3" />
+              </g>
+
+              
+              <path d="M0 468 L310 468" stroke="#C8C1B4" stroke-width="26" />
+              <text x="26" y="473" fill="#505F57" font-family="Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">УЛ. КАРЛА МАРКСА</text>
+
+              
+              <path d="M165 456 C185 385, 255 340, 340 290 C425 240, 515 215, 650 185" stroke="#F6F3EC" stroke-width="18" stroke-linecap="round" />
+              <path d="M165 456 C185 385, 255 340, 340 290 C425 240, 515 215, 650 185" stroke="#D7CEBE" stroke-width="1.5" stroke-dasharray="6 6" />
+
+              
+              <path d="M275 330 C230 270, 225 210, 265 155 C300 110, 390 125, 455 185" stroke="#F6F3EC" stroke-width="12" stroke-linecap="round" />
+              <path d="M350 286 C420 315, 470 355, 535 375" stroke="#F6F3EC" stroke-width="11" stroke-linecap="round" />
+              <path d="M510 225 C555 250, 625 280, 740 295" stroke="#F6F3EC" stroke-width="13" stroke-linecap="round" />
+
+              
+              <circle cx="352" cy="285" r="38" fill="#F6F3EC" stroke="#D5CCBC" stroke-width="2" />
+              <circle cx="352" cy="285" r="14" fill="#DCE5DC" />
+
+              
+              <text x="580" y="324" fill="#3B5B4A" font-family="Manrope, sans-serif" font-size="11" font-weight="700">ТРОПА ЗДОРОВЬЯ →</text>
+              <text x="72" y="155" fill="#3B5B4A" font-family="Manrope, sans-serif" font-size="11" font-weight="600" opacity="0.8">Вековая дубрава</text>
+
+              
+              
+              <g class="map-pin active" data-pin="entrance" transform="translate(172, 422)">
+                <circle class="pin-ring" r="22" fill="#C85A32" />
+                <circle class="pin-core" r="16" fill="#142E22" stroke="#FDFBF7" stroke-width="3" />
+                <text y="4" text-anchor="middle" fill="#FDFBF7" font-family="Manrope, sans-serif" font-size="11" font-weight="800">1</text>
+              </g>
+
+              
+              <g class="map-pin" data-pin="family-zone" transform="translate(262, 232)">
+                <circle class="pin-ring" r="22" fill="#C85A32" />
+                <circle class="pin-core" r="16" fill="#142E22" stroke="#FDFBF7" stroke-width="3" />
+                <text y="4" text-anchor="middle" fill="#FDFBF7" font-family="Manrope, sans-serif" font-size="11" font-weight="800">2</text>
+              </g>
+
+              
+              <g class="map-pin" data-pin="extreme" transform="translate(422, 168)">
+                <circle class="pin-ring" r="22" fill="#C85A32" />
+                <circle class="pin-core" r="16" fill="#142E22" stroke="#FDFBF7" stroke-width="3" />
+                <text y="4" text-anchor="middle" fill="#FDFBF7" font-family="Manrope, sans-serif" font-size="11" font-weight="800">3</text>
+              </g>
+
+              
+              <g class="map-pin" data-pin="ropes" transform="translate(596, 188)">
+                <circle class="pin-ring" r="22" fill="#C85A32" />
+                <circle class="pin-core" r="16" fill="#142E22" stroke="#FDFBF7" stroke-width="3" />
+                <text y="4" text-anchor="middle" fill="#FDFBF7" font-family="Manrope, sans-serif" font-size="11" font-weight="800">4</text>
+              </g>
+
+              
+              <g class="map-pin" data-pin="stage" transform="translate(352, 285)">
+                <circle class="pin-ring" r="22" fill="#C85A32" />
+                <circle class="pin-core" r="16" fill="#142E22" stroke="#FDFBF7" stroke-width="3" />
+                <text y="4" text-anchor="middle" fill="#FDFBF7" font-family="Manrope, sans-serif" font-size="11" font-weight="800">5</text>
+              </g>
+
+              
+              <g class="map-pin" data-pin="alley" transform="translate(545, 372)">
+                <circle class="pin-ring" r="22" fill="#C85A32" />
+                <circle class="pin-core" r="16" fill="#142E22" stroke="#FDFBF7" stroke-width="3" />
+                <text y="4" text-anchor="middle" fill="#FDFBF7" font-family="Manrope, sans-serif" font-size="11" font-weight="800">6</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="map-detail-card" id="mapDetailCard" aria-live="polite">
+            
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="events" style="background:var(--surface-tint);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-left">
+            <span class="eyebrow">Жизнь парка</span>
+            <h2 class="section-title">Афиша и <em>новости</em></h2>
+          </div>
+          <div class="events-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="afisha">Афиша</button>
+            <button class="tab-btn" data-tab="news">Новости</button>
+          </div>
+        </div>
+
+        <div class="events-grid reveal" id="eventsContainer">
+          
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="guest-card">
+      <div class="container">
+        <div class="guest-card-wrap reveal">
+          <div class="card-stage">
+            <div class="physical-card" id="guestCardVisual">
+              <svg class="card-leaf-wm" viewBox="0 0 100 100" fill="none" stroke="#F5D59B" stroke-width="2">
+                <path d="M50 92V48M50 48C30 48 16 36 16 20c8 2 14-1 18-6 4-4 10-8 16-8s12 4 16 8c4 5 10 8 18 6 0 16-14 28-34 28z" />
+              </svg>
+              <div class="card-top-row">
+                <div>
+                  <div class="card-brand-label">ЦПКиО им. В. Г. Белинского</div>
+                  <div class="card-title-big">Карта гостя</div>
+                </div>
+                <div class="card-chip" aria-hidden="true"></div>
+              </div>
+              <div class="card-balance-row">
+                <div>
+                  <div class="card-balance-label">На счёте с бонусом</div>
+                  <div class="card-balance-val" id="cardBalanceDisplay">1 150 ₽</div>
+                </div>
+                <span class="card-bonus-tag" id="cardBonusDisplay">+150 ₽ бонус</span>
+              </div>
+            </div>
+            <div class="card-perks-strip">
+              <span>✓ Без очередей в кассу</span>
+              <span>✓ Единая на все аттракционы</span>
+              <span>✓ Баланс не сгорает</span>
+            </div>
+          </div>
+
+          <div class="guest-card-copy">
+            <span class="eyebrow">Удобная оплата отдыха</span>
+            <h2 class="section-title">Единая <em>Карта гостя</em></h2>
+            <p class="guest-card-text">
+              Пополняйте карту один раз и просто прикладывайте её на входе к любому аттракциону в Парке Белинского и Детском парке. Чем выше сумма пополнения, тем больше бонусных рублей вы получаете на катание.
+            </p>
+
+            <div class="topup-label">Выберите сумму пополнения</div>
+            <div class="topup-options" id="topupOptions">
+              <button class="topup-btn" data-amount="500" data-bonus="50">
+                <strong>500 ₽</strong>
+                <span>+50 ₽</span>
+              </button>
+              <button class="topup-btn active" data-amount="1000" data-bonus="150">
+                <strong>1 000 ₽</strong>
+                <span>+150 ₽</span>
+              </button>
+              <button class="topup-btn" data-amount="2000" data-bonus="400">
+                <strong>2 000 ₽</strong>
+                <span>+400 ₽</span>
+              </button>
+              <button class="topup-btn" data-amount="3000" data-bonus="750">
+                <strong>3 000 ₽</strong>
+                <span>+750 ₽</span>
+              </button>
+            </div>
+
+            <div class="topup-summary">
+              <div class="topup-summary-note" id="topupSummaryText">
+                Хватит примерно на <strong>5–6 аттракционов</strong> для всей семьи
+              </div>
+              <button class="btn btn-cream" id="orderCardBtn">Пополнить онлайн</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-left">
+            <span class="eyebrow">Времена года в парке</span>
+            <h2 class="section-title">Атмосфера <em>каждого дня</em></h2>
+          </div>
+          <p class="section-lead">
+            Утренние пробежки среди сосен, золотые вечера на каруселях и уютные зимние огни — нажмите на любой кадр, чтобы рассмотреть детали.
+          </p>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <figure class="gallery-item tall" data-lightbox="assets/hero-park.jpg" data-caption="Вековые дубы центральной аллеи — главная визитная карточка парка с 1821 года">
+            <img src="assets/hero-park.jpg" alt="Центральная аллея парка Белинского на закате" />
+            <figcaption class="gallery-caption">
+              <div>
+                <strong>Вековые дубы на аллее</strong>
+                <span>Золотой час в центральном парке</span>
+              </div>
+              <span>↗</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox="assets/attractions.jpg" data-caption="Семейные карусели и верёвочный парк «Точка роста» под сенью деревьев">
+            <img src="assets/attractions.jpg" alt="Карусели и семейные аттракционы" />
+            <figcaption class="gallery-caption">
+              <div>
+                <strong>Карусели и «Точка роста»</strong>
+                <span>Зона семейных впечатлений</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox="assets/olympic-alley.jpg" data-caption="Олимпийская аллея — идеальный маршрут для бега, велосипеда и прогулок">
+            <img src="assets/olympic-alley.jpg" alt="Олимпийская аллея в Пензе" />
+            <figcaption class="gallery-caption">
+              <div>
+                <strong>Олимпийская аллея</strong>
+                <span>Спорт и хвойный воздух</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item wide" data-lightbox="assets/winter-festival.jpg" data-caption="Декабрьские вечера и подготовка к Новогодней кампании в парке">
+            <img src="assets/winter-festival.jpg" alt="Зимний фестиваль и праздничная иллюминация в парке" />
+            <figcaption class="gallery-caption">
+              <div>
+                <strong>Зимние огни и фестивали</strong>
+                <span>Новогодние прогулки, музыка и горячий чай</span>
+              </div>
+              <span>↗</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="guide" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-left">
+            <span class="eyebrow">Сервис и правила</span>
+            <h2 class="section-title">Полезно <em>знать гостям</em></h2>
+          </div>
+        </div>
+
+        <div class="guide-grid reveal">
+          <div class="accordion" id="faqAccordion">
+            <div class="acc-item open">
+              <button class="acc-trigger" aria-expanded="true">
+                Как добраться до Парка имени Белинского и где припарковаться?
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-panel">
+                Центральный вход расположен по адресу <strong>г. Пенза, ул. Карла Маркса, 1</strong> — в 5 минутах пешком от площади Ленина и ул. Московской. У входа оборудована городская парковка и остановка общественного транспорта «Парк имени Белинского».
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" aria-expanded="false">
+                Какие льготы действуют на аттракционы?
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-panel">
+                В парке действуют льготные программы для многодетных семей, детей с ограниченными возможностями здоровья и льготных категорий граждан при предъявлении подтверждающих документов в кассе. Актуальный перечень льгот доступен в кассах парка и по телефону приёмной.
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" aria-expanded="false">
+                Доступная среда и правила посещения с детьми и питомцами
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-panel">
+                Основные аллеи парка имеют ровное покрытие и пологие съезды для детских и инвалидных колясок. Прогулки с собаками разрешены на поводке в прогулочных зонах (вне детских площадок и зон аттракционов). Вход на территорию свободный.
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" aria-expanded="false">
+                Сотрудничество, аренда площадок и клубные формирования
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-panel">
+                В парке работают творческие и спортивные клубные формирования, регулярно проводятся открытые аукционы для предпринимателей и партнёрские городские события. Свяжитесь с администрацией через Интернет-приёмную для получения подробностей.
+              </div>
+            </div>
+          </div>
+
+          <div class="reception-card">
+            <span class="eyebrow">Интернет-приёмная</span>
+            <h3 class="reception-title">Есть вопрос или идея для парка?</h3>
+            <p style="font-size:0.93rem;color:var(--ink-muted);line-height:1.6;">
+              Напишите напрямую в администрацию МАУ «ЦПКиО им. В. Г. Белинского» — мы оперативно отвечаем на обращения, предложения по благоустройству и заявки на сотрудничество.
+            </p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <span>Адрес</span>
+                <strong>г. Пенза, ул. Карла Маркса, 1</strong>
+              </div>
+              <div class="contact-item">
+                <span>Телефон</span>
+                <strong><a href="tel:+78412688688">+7 (8412) 688-688</a></strong>
+              </div>
+              <div class="contact-item">
+                <span>Почта</span>
+                <strong><a href="mailto:priemnaya_parka@mail.ru">priemnaya_parka@mail.ru</a></strong>
+              </div>
+              <div class="contact-item">
+                <span>График</span>
+                <strong>Ежедневно, 10:00 — 19:00</strong>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="openReceptionBtn" style="width:100%;">Написать обращение</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Парк имени В. Г. Белинского</div>
+          <p class="footer-desc">
+            Муниципальное автономное учреждение «Центральный парк культуры и отдыха имени В. Г. Белинского». Бережём традиции пензенского парка с 1821 года.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://park-belinsky.ru/" target="_blank" rel="noopener" class="gov-pill">Оригинальный сайт</a>
+            <button class="gov-pill" id="footerFeedbackBtn">Интернет-приёмная</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Территории</div>
+          <ul class="footer-links">
+            <li><a href="#spaces">Парк Белинского</a></li>
+            <li><a href="#spaces">Детский парк (Арбеково)</a></li>
+            <li><a href="#spaces">Парк «Семейный»</a></li>
+            <li><a href="#spaces">Олимпийская аллея</a></li>
+            <li><a href="#spaces">ТИЦ Пензы</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Посетителям</div>
+          <ul class="footer-links">
+            <li><a href="#attractions">Аттракционы и цены</a></li>
+            <li><a href="#park-map">Карта парка</a></li>
+            <li><a href="#events">Афиша мероприятий</a></li>
+            <li><a href="#guest-card">Карта гостя</a></li>
+            <li><a href="#guide">Правила и льготы</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Официально</div>
+          <ul class="footer-links">
+            <li><a href="#guide">О парке и руководство</a></li>
+            <li><a href="#guide">Доступная среда</a></li>
+            <li><a href="#guide">Оценка качества услуг</a></li>
+            <li><a href="#guide">Противодействие коррупции</a></li>
+            <li><a href="#guide">Наше НКО и вакансии</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gov-strip" aria-label="Официальные порталы">
+        <span class="gov-pill">Министерство культуры РФ</span>
+        <span class="gov-pill">Минкультуры и туризма Пензенской области</span>
+        <span class="gov-pill">Управление культуры г. Пензы</span>
+        <span class="gov-pill">ПРОКУЛЬТУРА.РФ</span>
+        <span class="gov-pill">Госуслуги · Решаем вместе</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 МАУ «Центральный парк культуры и отдыха им. В. Г. Белинского», г. Пенза</span>
+        <span>Политика обработки персональных данных</span>
+      </div>
+    </div>
+  </footer>
+
+  
+  <div class="planner-bar" id="plannerBar" role="status" aria-live="polite">
+    <div class="planner-bar-info">
+      <span>План прогулки:</span>
+      <strong id="plannerCount">0 аттракционов</strong>
+      <span>·</span>
+      <strong id="plannerSum">0 ₽</strong>
+    </div>
+    <button class="btn btn-cream" id="openPlannerModal" style="padding:9px 16px;font-size:0.84rem;">Открыть план</button>
+  </div>
+
+  
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" id="modalBox">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Закрыть окно">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ATTRACTIONS = [
+      {
+        id: 'vr',
+        name: 'Виртуальная реальность',
+        category: 'active',
+        season: 'year',
+        isNew: true,
+        price: 250,
+        age: '6+',
+        location: 'Детский парк',
+        icon: '🥽',
+        desc: 'Новый интерактивный VR-аттракцион с полным погружением в приключенческие миры.'
+      },
+      {
+        id: 'wedding-carousel',
+        name: 'Свадебная карусель',
+        category: 'family',
+        season: 'year',
+        price: 200,
+        age: '0+',
+        location: 'Парк Белинского',
+        icon: '🎠',
+        desc: 'Классическая нарядная карусель с тёплой вечерней подсветкой — символ парка для фото и прогулок.'
+      },
+      {
+        id: 'orbita',
+        name: 'Орбита',
+        category: 'extreme',
+        season: 'seasonal',
+        price: 250,
+        age: '12+',
+        location: 'Парк Белинского',
+        icon: '🪐',
+        desc: 'Легендарный скоростной аттракцион с динамичным наклоном и видом на кроны дубов.'
+      },
+      {
+        id: 'tochka-rosta',
+        name: 'Верёвочный парк «Точка роста»',
+        category: 'active',
+        season: 'seasonal',
+        price: 350,
+        age: '6+',
+        location: 'Парк Белинского',
+        icon: '🌲',
+        desc: 'Маршруты разной сложности среди деревьев со страховкой и сопровождением инструкторов.'
+      },
+      {
+        id: 'romashka',
+        name: 'Ромашка',
+        category: 'family',
+        season: 'seasonal',
+        price: 200,
+        age: '6+',
+        location: 'Парк Белинского',
+        icon: '🌼',
+        desc: 'Плавный полёт по кругу с панорамой центральной аллеи — любимый аттракцион нескольких поколений.'
+      },
+      {
+        id: 'ecogorka',
+        name: 'Экогорка',
+        category: 'kids',
+        season: 'year',
+        price: 150,
+        age: '3+',
+        location: 'Парк Белинского',
+        icon: '🛷',
+        desc: 'Всесезонная горка из безопасных экоматериалов для ярких детских эмоций в любую погоду.'
+      },
+      {
+        id: 'lesnaya-skazka',
+        name: 'Лесная сказка',
+        category: 'kids',
+        season: 'year',
+        price: 150,
+        age: '3+',
+        location: 'Парк Белинского',
+        icon: '🦊',
+        desc: 'Добрый тематический аттракцион для самых маленьких гостей парка.'
+      },
+      {
+        id: 'volna',
+        name: 'Волна',
+        category: 'extreme',
+        season: 'seasonal',
+        price: 250,
+        age: '10+',
+        location: 'Парк Белинского',
+        icon: '🌊',
+        desc: 'Захватывающие перепады высоты и ритмичное вращение для любителей драйва.'
+      },
+      {
+        id: 'gusenitsa',
+        name: 'Гусеница',
+        category: 'family',
+        season: 'seasonal',
+        price: 200,
+        age: '4+',
+        location: 'Парк Белинского',
+        icon: '🎢',
+        desc: 'Семейные мини-горки с весёлыми виражами для родителей с детьми.'
+      },
+      {
+        id: 'tir',
+        name: 'Тир «Весёлое путешествие»',
+        category: 'active',
+        season: 'year',
+        price: 200,
+        age: '6+',
+        location: 'Парк Белинского',
+        icon: '🎯',
+        desc: 'Проверка меткости с призами и дружеским азартом для компаний и семей.'
+      },
+      {
+        id: 'rally',
+        name: 'Ралли и Юнга',
+        category: 'kids',
+        season: 'year',
+        price: 150,
+        age: '3+',
+        location: 'Парк Белинского',
+        icon: '⛵',
+        desc: 'Первые гонки и морские приключения для юных водителей и капитанов.'
+      },
+      {
+        id: 'cinema-7d',
+        name: 'Кинотеатр 7D',
+        category: 'family',
+        season: 'seasonal',
+        price: 250,
+        age: '6+',
+        location: 'Парк Белинского',
+        icon: '🎬',
+        desc: 'Динамические кресла и спецэффекты для коротких ярких приключений в центре парка.'
+      }
+    ];
+
+    const MAP_ZONES = {
+      entrance: {
+        num: 'Точка 01 · Старт маршрута',
+        title: 'Главный вход и кассы Карты гостя',
+        desc: 'Исторический вход со стороны ул. Карла Маркса, 1. Здесь можно оформить или пополнить Карту гостя, уточнить программу дня на инфостойке и начать прогулку по центральной дубовой аллее.',
+        walk: '0 мин от входа',
+        hours: '10:00 — 19:00',
+        nearby: ['Инфостойка', 'Касса Карты гостя', 'Парковка', 'Кофе с собой']
+      },
+      'family-zone': {
+        num: 'Точка 02 · Семейный кластер',
+        title: 'Зона семейных каруселей',
+        desc: 'Уютная поляна под кронами деревьев, где собраны «Свадебная карусель», «Ромашка», «Экогорка», «Лесная сказка», «Ралли» и «Юнга». Рядом расположены скамейки и зона отдыха с колясками.',
+        walk: '3 мин пешком',
+        hours: '10:00 — 19:00',
+        nearby: ['Свадебная карусель', 'Экогорка', 'Лесная сказка', 'Комната матери и ребёнка']
+      },
+      extreme: {
+        num: 'Точка 03 · Драйв и высота',
+        title: 'Площадка экстремальных аттракционов',
+        desc: 'Локация для подростков и взрослых: «Орбита», «Волна», «Гусеница» и «Кинотеатр 7D». В летний сезон площадка работает по продлённому вечернему графику.',
+        walk: '5 мин пешком',
+        hours: 'По сезону · 10:00–20:00',
+        nearby: ['Орбита', 'Волна', 'Тир «Весёлое путешествие»', 'Кинотеатр 7D']
+      },
+      ropes: {
+        num: 'Точка 04 · Лесной массив',
+        title: 'Верёвочный парк «Точка роста»',
+        desc: 'Активные маршруты среди вековых дубов с непрерывной линией страховки. Несколько уровней высоты — от детской трассы до спортивного маршрута.',
+        walk: '7 мин пешком',
+        hours: 'Сезонно · 10:00–19:00',
+        nearby: ['Детская трасса', 'Семейная трасса', 'Инструктаж', 'Зона пикника']
+      },
+      stage: {
+        num: 'Точка 05 · Сердце событий',
+        title: 'Центральная площадь и сцена',
+        desc: 'Главная площадка городских концертов, детских интерактивов, ярмарок и новогодних праздников. В декабре здесь устанавливают праздничную ёлку и иллюминацию.',
+        walk: '4 мин пешком',
+        hours: 'Открыта ежедневно',
+        nearby: ['Новогодняя ёлка', 'Фуд-корт', 'Фотозоны', 'Зрительские скамьи']
+      },
+      alley: {
+        num: 'Точка 06 · Выход к спорту',
+        title: 'Выход на Олимпийскую аллею',
+        desc: 'Плавный переход из парка аттракционов в тихую спортивную зону с протяжёнными дорожками для бега, скандинавской ходьбы, велосипедов и зимней лыжни.',
+        walk: '6 мин пешком',
+        hours: 'Круглосуточно',
+        nearby: ['Тропа здоровья', 'Велодорожка', 'Зимняя лыжня', 'Прокат инвентаря']
+      }
+    };
+
+    const SPACES_DETAILS = {
+      belinsky: {
+        title: 'Парк имени В. Г. Белинского',
+        address: 'г. Пенза, ул. Карла Маркса, 1',
+        hours: '10:00 — 19:00 ежедневно',
+        text: 'Один из старейших парков России, основанный в 1821 году. Объединяет природный памятник — вековую дубраву — с современным парком аттракционов, концертной сценой и прогулочными маршрутами.',
+        tags: ['20+ аттракционов', 'Верёвочный парк', 'Главная сцена', 'Карта гостя']
+      },
+      detpark: {
+        title: 'Детский парк (Арбеково)',
+        address: 'г. Пенза, ул. Кронштадтская, 1а',
+        hours: '10:00 — 19:00 ежедневно',
+        text: 'Уютный районный парк для семей с детьми. В декабре здесь открылся новый аттракцион «Виртуальная реальность», а также проходит насыщенная зимняя программа мероприятий.',
+        tags: ['Виртуальная реальность', 'Детские карусели', 'Декабрьская афиша', 'Игровые зоны']
+      },
+      olympic: {
+        title: 'Олимпийская аллея',
+        address: 'г. Пенза, лесопарковая зона (вход со стороны парка)',
+        hours: 'Открыта круглосуточно',
+        text: 'Любимое место пензенцев для утренних пробежек, велопрогулок, роликов и зимнего катания на лыжах. Широкие аллеи, свежий хвойный воздух и освещение в вечернее время.',
+        tags: ['Беговые дорожки', 'Веломаршрут', 'Зимняя лыжня', 'Вход свободный']
+      },
+      family: {
+        title: 'Парк «Семейный»',
+        address: 'г. Пенза, район ГПЗ-24',
+        hours: 'Открыт ежедневно',
+        text: 'Современное благоустроенное пространство для спокойного отдыха жителей микрорайона: аккуратные прогулочные аллеи, скамейки, зелёные насаждения и места для тихих семейных встреч.',
+        tags: ['Прогулки с коляской', 'Благоустройство', 'Тихие аллеи']
+      },
+      tic: {
+        title: 'Туристско-информационный центр (ТИЦ)',
+        address: 'г. Пенза · на базе МАУ «ЦПКиО им. В. Г. Белинского»',
+        hours: 'По графику учреждения · +7 (8412) 688-688',
+        text: 'Официальная точка притяжения для гостей Пензы и области: бесплатные консультации по маршрутам, подбор экскурсий, карты региона и информация о ключевых культурных событиях.',
+        tags: ['Карты и гиды', 'Экскурсии', 'Событийный календарь']
+      }
+    };
+
+    const EVENTS_DATA = {
+      afisha: {
+        featured: {
+          date: '20 декабря · 12:00',
+          title: 'Открытие Новогодней кампании: шествие 100 Дедов Морозов',
+          desc: 'Праздничное шествие Дедов Морозов и Снегурочек по улице Московской, театрализованное открытие зимнего сезона, музыка и интерактивы для детей.',
+          img: 'assets/winter-festival.jpg',
+          place: 'ул. Московская → Центральная площадь парка',
+          full: 'Большой городской праздник, с которого официально стартует Новогодняя кампания в Пензе. В программе: яркое шествие 100 Дедов Морозов и Снегурочек, семейные фотозоны, хороводы у главной ёлки и праздничный концерт. Вход свободный.'
+        },
+        items: [
+          {
+            day: '12',
+            month: 'декабря',
+            kicker: 'Детский парк',
+            title: 'Праздничная программа мероприятий на декабрь',
+            sub: 'Игровые встречи, зимние квесты и анимация каждые выходные',
+            full: 'В Детском парке в Арбеково подготовлена серия семейных интерактивных программ на весь декабрь: подвижные игры на свежем воздухе, встречи со сказочными героями и творческие активности.'
+          },
+          {
+            day: '7–31',
+            month: 'декабря',
+            kicker: 'Спецпроект парка',
+            title: '«Новый год в каждый двор!»',
+            sub: 'Подарите детям настоящий праздник с артистами парка',
+            full: 'Выездная праздничная программа от творческой команды Парка Белинского. Игры, поздравления и новогодняя атмосфера для детских коллективов и дворов Пензы. Подробности по телефону +7 (8412) 688-688.'
+          },
+          {
+            day: '10–19',
+            month: 'ежедн.',
+            kicker: 'Парк Белинского',
+            title: 'Вечерние прогулки и работа всесезонных аттракционов',
+            sub: 'Свадебная карусель, Экогорка, Лесная сказка и тир открыты с 10:00 до 19:00',
+            full: 'Даже в декабре парк живёт активной жизнью: работают круглогодичные аттракционы, праздничная иллюминация на аллеях и тёплые точки с горячим чаем и кофе.'
+          }
+        ]
+      },
+      news: {
+        featured: {
+          date: '7 декабря · Новинка',
+          title: 'В Детском парке открылся новый аттракцион «Виртуальная реальность»',
+          desc: 'Современная VR-площадка уже принимает первых гостей — яркие сценарии для детей от 6 лет и взрослых в любую погоду.',
+          img: 'assets/attractions.jpg',
+          place: 'Детский парк · ул. Кронштадтская, 1а',
+          full: 'Отличная новость для гостей Детского парка: запущен новый круглогодичный аттракцион «Виртуальная реальность». Безопасное оборудование, десятки увлекательных сюжетов и оплата единой Картой гостя.'
+        },
+        items: [
+          {
+            day: '08',
+            month: 'декабря',
+            kicker: 'Предпринимателям',
+            title: 'Извещение о проведении открытого аукциона',
+            sub: 'Информация о размещении сезонных объектов и сотрудничестве с парком',
+            full: 'Опубликована актуальная документация для предпринимателей и партнёров по участию в открытых аукционах на территории учреждений парка. Подробности и контакты доступны через Интернет-приёмную.'
+          },
+          {
+            day: '05',
+            month: 'декабря',
+            kicker: 'Сообщество',
+            title: 'День волонтёра в России',
+            sub: 'Благодарим добровольцев и партнёров парка за постоянную помощь и инициативы',
+            full: 'Коллектив парка и наши волонтёры регулярно участвуют в городских, культурных и благотворительных инициативах. Спасибо каждому, кто помогает делать город добрее.'
+          },
+          {
+            day: '01',
+            month: 'декабря',
+            kicker: 'Благоустройство',
+            title: 'Подготовка аллей и освещения к зимнему сезону',
+            sub: 'Зажглись тёплые гирлянды, подготовлены прогулочные маршруты к Олимпийской аллее',
+            full: 'Территория парка переведена на зимний режим обслуживания: проверено вечернее освещение, обновлены указатели маршрутов и подготовлены площадки для новогодних событий.'
+          }
+        ]
+      }
+    };
+    let activeFilter = 'all';
+    let activeEventsTab = 'afisha';
+    const walkPlan = new Set();
+    const formatRub = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function openModal(html) {
+      const backdrop = document.getElementById('modalBackdrop');
+      document.getElementById('modalContent').innerHTML = html;
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    function renderAttractions() {
+      const grid = document.getElementById('attractionsGrid');
+      const filtered = ATTRACTIONS.filter((item) => {
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'year') return item.season === 'year';
+        return item.category === activeFilter;
+      });
+
+      grid.innerHTML = filtered.map((item) => {
+        const added = walkPlan.has(item.id);
+        return `
+          <article class="ride-card ${added ? 'in-plan' : ''}" data-ride="${item.id}">
+            <div>
+              <div class="ride-top">
+                <div class="ride-icon" aria-hidden="true">${item.icon}</div>
+                <div class="ride-badges">
+                  ${item.isNew ? '<span class="badge badge-new">Новинка</span>' : ''}
+                  <span class="badge ${item.season === 'year' ? 'badge-year' : 'badge-season'}">
+                    ${item.season === 'year' ? '● Круглый год' : '☀ Сезонный'}
+                  </span>
+                </div>
+              </div>
+              <h3 class="ride-name" style="margin-top:14px;">${item.name}</h3>
+              <p class="ride-desc">${item.desc}</p>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="ride-specs">
+                <span>Возраст: ${item.age}</span>
+                <span>·</span>
+                <span>${item.location}</span>
+              </div>
+              <div class="ride-footer">
+                <div class="ride-price">${item.price} ₽ <span>/ сеанс</span></div>
+                <button class="ride-add-btn" data-toggle-plan="${item.id}">
+                  ${added ? '✓ В плане' : '+ В план'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updatePlannerBar() {
+      const bar = document.getElementById('plannerBar');
+      const items = ATTRACTIONS.filter((a) => walkPlan.has(a.id));
+      const sum = items.reduce((acc, a) => acc + a.price, 0);
+      const count = items.length;
+
+      if (count > 0) {
+        const word = count === 1 ? 'аттракцион' : (count < 5 ? 'аттракциона' : 'аттракционов');
+        document.getElementById('plannerCount').textContent = `${count} ${word}`;
+        document.getElementById('plannerSum').textContent = formatRub(sum);
+        bar.classList.add('visible');
+      } else {
+        bar.classList.remove('visible');
+      }
+    }
+    function selectMapZone(zoneKey) {
+      const z = MAP_ZONES[zoneKey];
+      if (!z) return;
+
+      document.querySelectorAll('.map-pin').forEach((p) => {
+        p.classList.toggle('active', p.dataset.pin === zoneKey);
+      });
+      document.querySelectorAll('.map-legend-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.pin === zoneKey);
+      });
+
+      document.getElementById('mapDetailCard').innerHTML = `
+        <div class="map-detail-top">
+          <span class="map-zone-num">${z.num}</span>
+          <h3 class="map-detail-title">${z.title}</h3>
+          <p class="map-detail-desc">${z.desc}</p>
+          <div class="map-detail-stats">
+            <div class="map-stat-box">
+              <div class="map-stat-label">От главного входа</div>
+              <div class="map-stat-val">${z.walk}</div>
+            </div>
+            <div class="map-stat-box">
+              <div class="map-stat-label">Режим работы</div>
+              <div class="map-stat-val">${z.hours}</div>
+            </div>
+          </div>
+          <div class="map-nearby">
+            <div class="map-nearby-title">Рядом находятся</div>
+            <div class="map-tags">
+              ${z.nearby.map((t) => `<span class="map-tag">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="#attractions" class="btn btn-primary" style="flex:1;">Смотреть аттракционы</a>
+          <a href="#guest-card" class="btn btn-outline">Карта гостя</a>
+        </div>
+      `;
+    }
+    function renderEvents() {
+      const data = EVENTS_DATA[activeEventsTab];
+      const f = data.featured;
+      const container = document.getElementById('eventsContainer');
+
+      container.innerHTML = `
+        <article class="event-featured" id="featuredEventCard">
+          <img src="${f.img}" alt="${f.title}" />
+          <div class="event-featured-body">
+            <span class="event-date-pill">${f.date}</span>
+            <h3 class="event-featured-title">${f.title}</h3>
+            <p class="event-featured-desc">${f.desc}</p>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:6px;font-size:13.5px;font-weight:700;color:#F5D59B;">
+              <span>${f.place}</span>
+              <span>→ Подробнее</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="events-list">
+          ${data.items.map((item, idx) => `
+            <article class="event-row" data-event-idx="${idx}">
+              <div class="event-date-box">
+                <span class="event-day">${item.day}</span>
+                <span class="event-month">${item.month}</span>
+              </div>
+              <div>
+                <div class="event-row-kicker">${item.kicker}</div>
+                <h4 class="event-row-title">${item.title}</h4>
+                <p class="event-row-sub">${item.sub}</p>
+              </div>
+              <span class="event-row-arrow" aria-hidden="true">→</span>
+            </article>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('featuredEventCard').addEventListener('click', () => {
+        openModal(`
+          <span class="eyebrow">${f.date}</span>
+          <h3 class="modal-title" style="margin-top:10px;">${f.title}</h3>
+          <img src="${f.img}" alt="${f.title}" class="lightbox-img" style="max-height:240px;margin-top:12px;" />
+          <p style="font-size:0.95rem;color:var(--ink-muted);line-height:1.65;margin-bottom:16px;">${f.full}</p>
+          <div style="background:var(--bg);padding:14px 16px;border-radius:12px;font-size:13.5px;margin-bottom:18px;">
+            <strong>Место:</strong> ${f.place}
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Понятно, приду!</button>
+        `);
+      });
+
+      container.querySelectorAll('.event-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          const item = data.items[Number(row.dataset.eventIdx)];
+          openModal(`
+            <span class="eyebrow">${item.day} ${item.month} · ${item.kicker}</span>
+            <h3 class="modal-title" style="margin-top:10px;">${item.title}</h3>
+            <p style="font-size:0.96rem;color:var(--ink-muted);line-height:1.7;margin:14px 0 22px;">${item.full}</p>
+            <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Закрыть</button>
+          `);
+        });
+      });
+    }
+    function openReceptionModal() {
+      openModal(`
+        <span class="eyebrow">Интернет-приёмная</span>
+        <h3 class="modal-title" style="margin-top:8px;">Написать в администрацию</h3>
+        <p style="font-size:0.9rem;color:var(--ink-muted);margin-bottom:18px;">
+          Вопросы по работе парка, предложения по благоустройству, льготы или сотрудничество.
+        </p>
+        <form id="receptionForm">
+          <div class="form-group">
+            <label for="recName">Ваше имя</label>
+            <input id="recName" class="form-input" type="text" required placeholder="Например, Анна Соколова" />
+          </div>
+          <div class="form-group">
+            <label for="recContact">Телефон или электронная почта</label>
+            <input id="recContact" class="form-input" type="text" required placeholder="+7 (900) 000-00-00" />
+          </div>
+          <div class="form-group">
+            <label for="recTopic">Тема обращения</label>
+            <select id="recTopic" class="form-input">
+              <option>Вопрос по посещению и аттракционам</option>
+              <option>Карта гостя и льготы</option>
+              <option>Предложение по благоустройству</option>
+              <option>Сотрудничество и мероприятия</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="recMsg">Сообщение</label>
+            <textarea id="recMsg" class="form-input" rows="3" required placeholder="Опишите ваш вопрос или предложение..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Отправить обращение</button>
+        </form>
+      `);
+
+      document.getElementById('receptionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        closeModal();
+        showToast('Обращение отправлено! Ответим в ближайшее время.');
+      });
+    }
+    function openSearchModal() {
+      openModal(`
+        <span class="eyebrow">Быстрый поиск</span>
+        <h3 class="modal-title" style="margin-top:8px;">Поиск по парку</h3>
+        <input id="globalSearchInput" class="form-input" type="search" placeholder="Например: Орбита, Детский парк, Карта гостя, VR..." autofocus />
+        <div class="search-results" id="globalSearchResults"></div>
+      `);
+
+      const input = document.getElementById('globalSearchInput');
+      const resultsEl = document.getElementById('globalSearchResults');
+
+      const index = [
+        ...ATTRACTIONS.map((a) => ({ title: a.name, sub: `${a.location} · ${a.price} ₽`, href: '#attractions' })),
+        ...Object.values(SPACES_DETAILS).map((s) => ({ title: s.title, sub: s.address, href: '#spaces' })),
+        { title: 'Карта гостя и бонусы', sub: 'Единая оплата аттракционов', href: '#guest-card' },
+        { title: 'Открытие Новогодней кампании (20 декабря)', sub: 'Шествие 100 Дедов Морозов', href: '#events' },
+        { title: 'Льготы и правила посещения', sub: 'Полезно знать гостям', href: '#guide' }
+      ];
+
+      function renderSearch(q) {
+        const query = q.trim().toLowerCase();
+        const matches = index.filter((item) =>
+          !query || item.title.toLowerCase().includes(query) || item.sub.toLowerCase().includes(query)
+        ).slice(0, 7);
+
+        resultsEl.innerHTML = matches.length
+          ? matches.map((m) => `
+              <a href="${m.href}" class="search-result-item" onclick="closeModal()">
+                <div>
+                  <div style="font-weight:700;font-size:0.95rem;">${m.title}</div>
+                  <div style="font-size:12.5px;color:var(--ink-muted);">${m.sub}</div>
+                </div>
+                <span>→</span>
+              </a>
+            `).join('')
+          : '<p style="font-size:0.9rem;color:var(--ink-soft);padding:12px 0;">Ничего не найдено. Попробуйте другой запрос.</p>';
+      }
+
+      renderSearch('');
+      input.addEventListener('input', (e) => renderSearch(e.target.value));
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAttractions();
+      selectMapZone('entrance');
+      renderEvents();
+      window.addEventListener('scroll', () => {
+        document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 18);
+      }, { passive: true });
+      document.getElementById('attractionFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        renderAttractions();
+      });
+      document.getElementById('attractionsGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-toggle-plan]');
+        if (!btn) return;
+        const id = btn.dataset.togglePlan;
+        const ride = ATTRACTIONS.find((a) => a.id === id);
+        if (walkPlan.has(id)) {
+          walkPlan.delete(id);
+          showToast(`Убрали «${ride.name}» из плана`);
+        } else {
+          walkPlan.add(id);
+          showToast(`Добавили «${ride.name}» в план прогулки`);
+        }
+        renderAttractions();
+        updatePlannerBar();
+      });
+      document.getElementById('openPlannerModal').addEventListener('click', () => {
+        const items = ATTRACTIONS.filter((a) => walkPlan.has(a.id));
+        const total = items.reduce((s, a) => s + a.price, 0);
+        const suggestedTopUp = total <= 500 ? 500 : total <= 1000 ? 1000 : total <= 2000 ? 2000 : 3000;
+
+        openModal(`
+          <span class="eyebrow">Ваш маршрут</span>
+          <h3 class="modal-title" style="margin-top:8px;">План прогулки</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;margin:16px 0;">
+            ${items.map((a) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--bg);border-radius:12px;">
+                <div>
+                  <div style="font-weight:700;">${a.icon} ${a.name}</div>
+                  <div style="font-size:12px;color:var(--ink-soft);">${a.location} · ${a.age}</div>
+                </div>
+                <strong>${a.price} ₽</strong>
+              </div>
+            `).join('')}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--border);font-size:1.05rem;">
+            <span>Итого за аттракционы</span>
+            <strong style="font-size:1.3rem;">${formatRub(total)}</strong>
+          </div>
+          <p style="font-size:13px;color:var(--forest-700);background:var(--sage-soft);padding:12px 14px;border-radius:12px;margin-bottom:18px;">
+            Совет: пополните Карту гостя на <strong>${formatRub(suggestedTopUp)}</strong> — вы получите бонусные рубли на дополнительное катание.
+          </p>
+          <div style="display:flex;gap:10px;">
+            <a href="#guest-card" class="btn btn-primary" style="flex:1;" onclick="closeModal()">Перейти к Карте гостя</a>
+            <button class="btn btn-outline" id="clearPlanBtn">Очистить</button>
+          </div>
+        `);
+
+        document.getElementById('clearPlanBtn').addEventListener('click', () => {
+          walkPlan.clear();
+          renderAttractions();
+          updatePlannerBar();
+          closeModal();
+          showToast('План прогулки очищен');
+        });
+      });
+      document.querySelectorAll('.space-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const d = SPACES_DETAILS[card.dataset.space];
+          if (!d) return;
+          openModal(`
+            <span class="eyebrow">Площадка учреждения</span>
+            <h3 class="modal-title" style="margin-top:8px;">${d.title}</h3>
+            <p style="font-size:0.95rem;color:var(--ink-muted);line-height:1.65;margin:12px 0 18px;">${d.text}</p>
+            <div style="background:var(--bg);padding:16px;border-radius:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;margin-bottom:18px;">
+              <div><strong>Адрес:</strong> ${d.address}</div>
+              <div><strong>Режим работы:</strong> ${d.hours}</div>
+            </div>
+            <div class="map-tags" style="margin-bottom:22px;">
+              ${d.tags.map((t) => `<span class="map-tag">${t}</span>`).join('')}
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Понятно</button>
+          `);
+        });
+      });
+      document.querySelectorAll('.map-pin, .map-legend-btn').forEach((el) => {
+        el.addEventListener('click', () => selectMapZone(el.dataset.pin));
+      });
+      document.querySelectorAll('.events-tabs .tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeEventsTab = btn.dataset.tab;
+          document.querySelectorAll('.events-tabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderEvents();
+        });
+      });
+      const topupOptions = document.getElementById('topupOptions');
+      topupOptions.addEventListener('click', (e) => {
+        const btn = e.target.closest('.topup-btn');
+        if (!btn) return;
+        topupOptions.querySelectorAll('.topup-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const amount = Number(btn.dataset.amount);
+        const bonus = Number(btn.dataset.bonus);
+        const total = amount + bonus;
+        const rides = Math.round(total / 200);
+
+        document.getElementById('cardBalanceDisplay').textContent = formatRub(total);
+        document.getElementById('cardBonusDisplay').textContent = `+${bonus} ₽ бонус`;
+        document.getElementById('topupSummaryText').innerHTML =
+          `Хватит примерно на <strong>${rides}–${rides + 1} аттракционов</strong> для всей семьи`;
+      });
+
+      document.getElementById('orderCardBtn').addEventListener('click', () => {
+        const activeBtn = topupOptions.querySelector('.topup-btn.active');
+        const amount = Number(activeBtn.dataset.amount);
+        const bonus = Number(activeBtn.dataset.bonus);
+        openModal(`
+          <span class="eyebrow">Карта гостя</span>
+          <h3 class="modal-title" style="margin-top:8px;">Пополнение карты</h3>
+          <p style="font-size:0.93rem;color:var(--ink-muted);margin-bottom:18px;">
+            Сумма пополнения: <strong>${formatRub(amount)}</strong> + бонус <strong>${formatRub(bonus)}</strong>.<br/>
+            Итого к зачислению на счёт: <strong>${formatRub(amount + bonus)}</strong>.
+          </p>
+          <form id="topupForm">
+            <div class="form-group">
+              <label for="cardNum">Номер Карты гостя (или оставьте пустым для новой)</label>
+              <input id="cardNum" class="form-input" type="text" placeholder="0000 0000 1821" />
+            </div>
+            <div class="form-group">
+              <label for="cardEmail">Электронная почта для чека</label>
+              <input id="cardEmail" class="form-input" type="email" required placeholder="guest@example.ru" />
+            </div>
+            <button type="submit" class="btn btn-terracotta" style="width:100%;">Перейти к оплате ${formatRub(amount)}</button>
+          </form>
+        `);
+        document.getElementById('topupForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          closeModal();
+          showToast(`Заявка на пополнение ${formatRub(amount + bonus)} сформирована!`);
+        });
+      });
+      document.querySelectorAll('.gallery-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          openModal(`
+            <img src="${item.dataset.lightbox}" alt="" class="lightbox-img" />
+            <p style="font-family:var(--font-serif);font-size:1.45rem;font-weight:600;line-height:1.2;color:var(--ink);">
+              ${item.dataset.caption}
+            </p>
+          `);
+        });
+      });
+      document.getElementById('faqAccordion').addEventListener('click', (e) => {
+        const trigger = e.target.closest('.acc-trigger');
+        if (!trigger) return;
+        const item = trigger.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.acc-item').forEach((i) => {
+          i.classList.remove('open');
+          i.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+      document.getElementById('openReceptionBtn').addEventListener('click', openReceptionModal);
+      document.getElementById('footerFeedbackBtn').addEventListener('click', openReceptionModal);
+      document.getElementById('openSearchBtn').addEventListener('click', openSearchModal);
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'modalBackdrop') closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('openMenuBtn').addEventListener('click', () => {
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      });
+      document.getElementById('closeMenuBtn').addEventListener('click', () => {
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      });
+      drawer.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          drawer.setAttribute('aria-hidden', 'true');
+        });
+      });
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
