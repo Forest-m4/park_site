@@ -60,11 +60,11 @@ def _login_headers(client: TestClient, email: str, password: str = "password123"
 
 @pytest.fixture()
 def admin_headers(client, session_factory):
-    _create_user(session_factory, "admin@test.local", Role.admin)
-    return _login_headers(client, "admin@test.local")
+    _create_user(session_factory, "admin@example.com", Role.admin)
+    return _login_headers(client, "admin@example.com")
 
 
 @pytest.fixture()
 def editor_headers(client, session_factory):
-    _create_user(session_factory, "editor@test.local", Role.editor)
-    return _login_headers(client, "editor@test.local")
+    _create_user(session_factory, "editor@example.com", Role.editor)
+    return _login_headers(client, "editor@example.com")

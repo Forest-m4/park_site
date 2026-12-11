@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -9,6 +10,8 @@ from app.config import get_settings
 from app.modules.auth.router import router as auth_router
 from app.modules.categories.router import admin_router as admin_categories_router
 from app.modules.categories.router import router as categories_router
+from app.modules.events.router import admin_router as admin_events_router
+from app.modules.events.router import router as events_router
 from app.modules.media.router import router as media_router
 from app.modules.media.service import upload_dir
 from app.modules.news.router import admin_router as admin_news_router
@@ -37,6 +40,17 @@ OPENAPI_TAGS = [
         "description": "Получение списка категорий, доступных на сайте.",
     },
     {
+        "name": "Мероприятия",
+        "description": "Публичное получение опубликованных мероприятий.",
+    },
+    {
+        "name": "Управление мероприятиями",
+        "description": (
+            "Создание, изменение, публикация и удаление мероприятий. "
+            "Доступно сотрудникам с ролью admin или editor."
+        ),
+    },
+    {
         "name": "Управление новостями",
         "description": (
             "Создание, изменение, публикация и удаление новостей. "
@@ -54,7 +68,7 @@ OPENAPI_TAGS = [
         "name": "Медиатека",
         "description": (
             "Загрузка, просмотр и удаление изображений, "
-            "которые используются в новостях."
+            "которые используются на сайте."
         ),
     },
     {
@@ -77,7 +91,7 @@ def create_app() -> FastAPI:
 ## Документация backend API
 
 Здесь можно проверять работу серверной части сайта Парка Белинского:
-получать новости и категории, а также управлять содержимым сайта.
+получать новости, категории и мероприятия, а также управлять содержимым сайта.
 
 ### Как начать работу
 
@@ -91,34 +105,25 @@ def create_app() -> FastAPI:
 
 После этого можно выполнять запросы из закрытых разделов.
 
-### Какие разделы доступны
-
-- **Новости сайта** и **Категории сайта** — публичное получение данных.
-- **Авторизация** — вход и информация о текущем пользователе.
-- **Управление новостями** и **Управление категориями** — работа с содержимым сайта.
-- **Медиатека** — работа с изображениями.
-- **Пользователи** — управление учётными записями администраторами.
-
 ### Обозначения
 
 - `GET` — получить данные.
 - `POST` — создать данные или выполнить действие.
 - `PATCH` — изменить существующие данные.
 - `DELETE` — удалить данные.
-
-Все запросы используют формат JSON, если для конкретного запроса
-не указан другой формат, например загрузка файла.
         """,
         version="0.1.0",
         openapi_tags=OPENAPI_TAGS,
-        # Документация доступна только вне production.
         docs_url=None if settings.is_production else "/api/docs",
         openapi_url=None if settings.is_production else "/api/openapi.json",
         redoc_url=None,
     )
 
     app.state.limiter = limiter
-    app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+    app.add_exception_handler(
+        RateLimitExceeded,
+        _rate_limit_exceeded_handler,
+    )
 
     app.add_middleware(
         CORSMiddleware,
@@ -137,27 +142,32 @@ def create_app() -> FastAPI:
         "/api/health",
         tags=["Проверка сервера"],
         summary="Проверить работу сервера",
-        description="Возвращает статус сервера. Используется для проверки доступности API.",
+        description="Возвращает статус сервера.",
     )
     def health():
         return {"status": "ok"}
 
-    # Публичные маршруты (для сайта).
+    # Публичные маршруты.
     app.include_router(news_router, prefix="/api")
     app.include_router(categories_router, prefix="/api")
+    app.include_router(events_router, prefix="/api")
     app.include_router(auth_router, prefix="/api")
 
-    # Закрытые маршруты (для админ-панели).
-    # Защита задана внутри каждого роутера.
+    # Административные маршруты.
     app.include_router(admin_news_router, prefix="/api")
     app.include_router(admin_categories_router, prefix="/api")
+    app.include_router(admin_events_router, prefix="/api")
     app.include_router(media_router, prefix="/api")
     app.include_router(users_router, prefix="/api")
 
-    # Загруженные картинки: GET /uploads/<имя файла>.
     directory = upload_dir()
     directory.mkdir(parents=True, exist_ok=True)
-    app.mount("/uploads", StaticFiles(directory=directory), name="uploads")
+
+    app.mount(
+        "/uploads",
+        StaticFiles(directory=directory),
+        name="uploads",
+    )
 
     return app
 

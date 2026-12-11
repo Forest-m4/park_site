@@ -1,0 +1,69 @@
+
+"""Добавление мероприятий.
+
+Revision ID: 0002
+Revises: 0001
+"""
+
+from typing import Sequence, Union
+
+import sqlalchemy as sa
+from alembic import op
+
+
+revision: str = "0002"
+down_revision: Union[str, None] = "0001"
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    op.create_table(
+        "events",
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column("title", sa.String(length=255), nullable=False),
+        sa.Column("slug", sa.String(length=255), nullable=False),
+        sa.Column("description", sa.Text(), nullable=False),
+        sa.Column("starts_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("ends_at", sa.DateTime(timezone=True), nullable=True),
+        sa.Column("location", sa.String(length=255), nullable=True),
+        sa.Column("age_restriction", sa.String(length=50), nullable=True),
+        sa.Column("cover_image_url", sa.String(length=500), nullable=True),
+        sa.Column(
+            "status",
+            sa.Enum(
+                "draft",
+                "published",
+                name="eventstatus",
+                native_enum=False,
+                length=20,
+            ),
+            nullable=False,
+        ),
+        sa.Column("published_at", sa.DateTime(timezone=True), nullable=True),
+        sa.Column("author_id", sa.Uuid(), nullable=True),
+        sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False),
+        sa.ForeignKeyConstraint(
+            ["author_id"],
+            ["users.id"],
+            name=op.f("fk_events_author_id_users"),
+            ondelete="SET NULL",
+        ),
+        sa.PrimaryKeyConstraint("id", name=op.f("pk_events")),
+        sa.UniqueConstraint("slug", name=op.f("uq_events_slug")),
+    )
+
+    op.create_index(
+        "ix_events_status_starts_at",
+        "events",
+        ["status", "starts_at"],
+    )
+
+
+def downgrade() -> None:
+    op.drop_index(
+        "ix_events_status_starts_at",
+        table_name="events",
+    )
+    op.drop_table("events")

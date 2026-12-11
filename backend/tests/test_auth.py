@@ -9,14 +9,14 @@ def test_admin_routes_require_token(client):
 
 
 def test_login_with_wrong_credentials(client):
-    response = client.post("/api/auth/login", json={"email": "nobody@test.local", "password": "wrong-password"})
+    response = client.post("/api/auth/login", json={"email": "nobody@example.com", "password": "wrong-password"})
     assert response.status_code == 401
 
 
 def test_login_and_me(client, admin_headers):
     response = client.get("/api/auth/me", headers=admin_headers)
     assert response.status_code == 200
-    assert response.json()["email"] == "admin@test.local"
+    assert response.json()["email"] == "admin@example.com"
     assert "passwordHash" not in response.json()
 
 
