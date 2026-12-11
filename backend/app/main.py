@@ -17,6 +17,8 @@ from app.modules.media.service import upload_dir
 from app.modules.news.router import admin_router as admin_news_router
 from app.modules.news.router import router as news_router
 from app.modules.users.router import router as users_router
+from app.modules.attractions.router import admin_router as admin_attractions_router
+from app.modules.attractions.router import router as attractions_router
 
 
 OPENAPI_TAGS = [
@@ -77,6 +79,14 @@ OPENAPI_TAGS = [
             "Управление учётными записями пользователей. "
             "Доступно только администратору."
         ),
+    },
+    {
+        "name": "Аттракционы и объекты парка",
+        "description": "Получение информации об опубликованных аттракционах и объектах парка.",
+    },
+    {
+        "name": "Управление объектами парка",
+        "description": "Создание, изменение, публикация и удаление объектов парка. Доступно сотрудникам.",
     },
 ]
 
@@ -152,6 +162,7 @@ def create_app() -> FastAPI:
     app.include_router(categories_router, prefix="/api")
     app.include_router(events_router, prefix="/api")
     app.include_router(auth_router, prefix="/api")
+    app.include_router(attractions_router, prefix="/api")
 
     # Административные маршруты.
     app.include_router(admin_news_router, prefix="/api")
@@ -159,6 +170,7 @@ def create_app() -> FastAPI:
     app.include_router(admin_events_router, prefix="/api")
     app.include_router(media_router, prefix="/api")
     app.include_router(users_router, prefix="/api")
+    app.include_router(admin_attractions_router, prefix="/api")
 
     directory = upload_dir()
     directory.mkdir(parents=True, exist_ok=True)
