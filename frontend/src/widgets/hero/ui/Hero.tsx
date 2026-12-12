@@ -112,7 +112,7 @@ export function Hero() {
         <div
           ref={wheelRef}
           aria-hidden
-          className="fw-wheel pointer-events-none absolute right-[-190px] top-[40px] z-[2] w-[520px] text-cream opacity-25 sm:right-[-150px] sm:top-[20px] sm:w-[620px] sm:opacity-35 lg:right-[-50px] lg:top-[20px] lg:w-[min(620px,48vw)] lg:opacity-75 xl:right-[-20px] xl:top-[10px] xl:w-[min(700px,50vw)] xl:opacity-100"
+          className="fw-wheel pointer-events-none absolute right-[-190px] top-[40px] z-[2] w-[520px] text-cream opacity-25 sm:right-[-150px] sm:top-[20px] sm:w-[620px] sm:opacity-35 lg:right-[-60px] lg:top-[20px] lg:w-[min(540px,54vw)] lg:opacity-60 xl:right-[-30px] xl:top-[50px] xl:w-[min(700px,46vw)] xl:opacity-100"
         >
           <FerrisWheel className="h-auto w-full drop-shadow-[0_0_30px_rgba(245,239,227,0.14)]" />
         </div>
