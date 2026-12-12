@@ -1,0 +1,6 @@
+# тяжёлые локальные артефакты экспорта для html.to.design
+design/html-to-design/
+
+# служебные файлы ОС и редакторов
+.DS_Store
+Thumbs.db
