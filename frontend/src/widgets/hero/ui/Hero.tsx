@@ -112,14 +112,10 @@ export function Hero() {
         <div
           ref={wheelRef}
           aria-hidden
-          className="fw-wheel pointer-events-none absolute right-[-190px] top-[40px] z-[2] w-[520px] text-cream opacity-25 sm:right-[-150px] sm:top-[20px] sm:w-[620px] sm:opacity-35 lg:right-[-60px] lg:top-[20px] lg:w-[min(540px,54vw)] lg:opacity-60 xl:right-[-30px] xl:top-[50px] xl:w-[min(700px,46vw)] xl:opacity-100"
+          className="fw-wheel pointer-events-none absolute bottom-0 right-0 z-[2] w-[560px] translate-x-1/2 translate-y-[53.333%] text-cream opacity-30 sm:w-[720px] sm:opacity-40 lg:w-[860px] lg:opacity-70 xl:w-[980px] xl:opacity-100"
         >
           <FerrisWheel className="h-auto w-full drop-shadow-[0_0_30px_rgba(245,239,227,0.14)]" />
         </div>
-
-        <span className="pointer-events-none absolute right-5 top-1/2 z-[3] hidden -translate-y-1/2 font-mono text-[0.5rem] uppercase tracking-[0.3em] text-cream/35 [writing-mode:vertical-rl] xl:block">
-          Колесо обозрения · 30 м
-        </span>
 
         <Container className="relative z-10 flex min-h-[760px] flex-col justify-end pb-14 pt-40 sm:min-h-[800px] lg:min-h-[820px] lg:pb-20 lg:pt-48">
           <div className="max-w-[860px]">
@@ -162,9 +158,6 @@ export function Hero() {
                 <span className="relative inline-flex size-2 rounded-full bg-park-green" />
               </span>
               Парк открыт · 10:00–19:00
-            </span>
-            <span className="hidden font-mono text-[0.625rem] uppercase tracking-[0.2em] text-cream/40 sm:block">
-              53.1959° N · 45.0000° E
             </span>
             <a href="#stats" className="eyebrow flex items-center gap-2 text-cream/50 transition-colors hover:text-cream">
               Листайте
