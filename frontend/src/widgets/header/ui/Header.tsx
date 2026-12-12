@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 
 import { navPrimary, navUtility } from '@/shared/content/site';
@@ -7,13 +7,11 @@ import { MenuIcon, Search } from '@/shared/ui/icons';
 import { Logo } from '@/shared/ui/logo';
 
 import { MegaMenu } from './MegaMenu';
-import { SearchDialog } from './SearchDialog';
 
 export function Header() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [largeType, setLargeType] = useState(() => window.localStorage.getItem('park-large-type') === '1');
 
   const isHome = location.pathname === '/';
@@ -31,9 +29,8 @@ export function Header() {
     document.documentElement.classList.toggle('large-type', largeType);
   }, [largeType]);
 
-  useLockBodyScroll(menuOpen || searchOpen);
+  useLockBodyScroll(menuOpen);
   useEscape(() => setMenuOpen(false), menuOpen);
-  useEscape(() => setSearchOpen(false), searchOpen);
 
   const toggleLargeType = () => {
     const next = !largeType;
@@ -94,18 +91,17 @@ export function Header() {
                   title="Увеличить шрифт"
                 >
                   <span className={`size-1.5 rounded-full ${largeType ? 'bg-park-red' : 'bg-current opacity-40'}`} />
-                  Очки (АА)
+                  Аа (для слабовидящих)
                 </button>
               </div>
               <div className="flex items-center gap-4">
-                <button type="button" onClick={() => setSearchOpen(true)} className="label flex items-center gap-1.5 transition-colors hover:text-park-red">
+                <button type="button" onClick={() => setMenuOpen(true)} className="label flex items-center gap-1.5 transition-colors hover:text-park-red">
                   <Search className="size-3" />
                   Поиск
                 </button>
                 <button
                   type="button"
-                  onClick={() => setMenuOpen(true)}
-                  className="label flex items-center gap-1.5 transition-colors hover:text-park-red"
+                  onClick={() => setMenuOpen(true)} className="label flex items-center gap-1.5 transition-colors hover:text-park-red"
                 >
                   Меню
                   <MenuIcon className="size-3.5" />
@@ -115,8 +111,8 @@ export function Header() {
 
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-label="Открыть поиск"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Открыть меню"
               className="grid size-10 place-items-center border border-current/25 transition-colors hover:border-park-red hover:text-park-red xl:hidden"
             >
               <Search className="size-4" />
@@ -134,7 +130,6 @@ export function Header() {
       </header>
 
       <MegaMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
-      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }
