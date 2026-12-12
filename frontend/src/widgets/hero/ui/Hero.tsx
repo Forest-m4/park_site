@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { ChipLink } from '@/shared/ui/chip-link';
 import { Container } from '@/shared/ui/container';
-import { ArrowRight, ArrowUpRight, MapPin } from '@/shared/ui/icons';
+import { ArrowUpRight, MapPin } from '@/shared/ui/icons';
 import { SplitText } from '@/shared/ui/split-text';
 
 import { FerrisWheel } from './FerrisWheel';
@@ -112,74 +112,46 @@ export function Hero() {
         <div
           ref={wheelRef}
           aria-hidden
-          className="fw-wheel pointer-events-none absolute right-[-150px] top-[64px] z-[2] w-[420px] text-cream opacity-20 sm:right-[-120px] sm:top-[44px] sm:w-[490px] sm:opacity-30 lg:right-[-20px] lg:top-[55px] lg:w-[min(460px,39vw)] lg:opacity-70 xl:opacity-100"
+          className="fw-wheel pointer-events-none absolute bottom-0 right-0 z-[2] w-[640px] translate-x-1/2 translate-y-[53.333%] text-cream opacity-30 sm:w-[840px] sm:opacity-40 lg:w-[1000px] lg:opacity-70 xl:w-[1120px] xl:opacity-100"
         >
-          <FerrisWheel className="h-auto w-full drop-shadow-[0_0_26px_rgba(245,239,227,0.12)]" />
+          <FerrisWheel className="h-auto w-full drop-shadow-[0_0_30px_rgba(245,239,227,0.14)]" />
         </div>
 
-        <span className="pointer-events-none absolute right-5 top-1/2 z-[3] hidden -translate-y-1/2 font-mono text-[0.5rem] uppercase tracking-[0.3em] text-cream/35 [writing-mode:vertical-rl] xl:block">
-          Колесо обозрения · 30 м
-        </span>
-
         <Container className="relative z-10 flex min-h-[760px] flex-col justify-end pb-14 pt-40 sm:min-h-[800px] lg:min-h-[820px] lg:pb-20 lg:pt-48">
-          <div className="flex items-end justify-between gap-10">
-            <div className="max-w-[860px]">
-              <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="flex items-center gap-1.5 border border-cream/30 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-cream/80">
-                  <MapPin className="size-3 text-park-red" />
-                  Пенза
-                </span>
-                <span className="eyebrow text-cream/65">Ул. Карла Маркса, 1</span>
-                <span className="hidden h-1 w-1 rounded-full bg-cream/40 sm:block" />
-                <span className="eyebrow text-cream/65">Основан в 1821 году</span>
-              </div>
-
-              <h1 className="display text-[clamp(2.2rem,7vw,4.9rem)] leading-[0.98]">
-                <SplitText as="span" text="Парк" className="block" delay={120} stagger={70} />
-                <SplitText as="span" text="Белинского" className="block text-cream" delay={220} stagger={55} />
-              </h1>
-
-              <p className="mt-7 max-w-[700px] text-[1.0625rem] leading-relaxed text-cream/80 sm:text-[1.1875rem]">
-                Цифровое продолжение обновлённого парка: афиша событий, интерактивная карта, каталог
-                аттракционов с планировщиком и история пространства.
-              </p>
-
-              <div className="mt-9 flex flex-wrap gap-3">
-                <ChipLink to="/events" variant="red" className="px-6 py-3.5">
-                  Афиша и новости
-                  <ArrowRight className="size-4" />
-                </ChipLink>
-                <ChipLink to="/map" variant="outline-cream" className="px-6 py-3.5">
-                  Интерактивная карта
-                  <ArrowUpRight className="size-4" />
-                </ChipLink>
-                <ChipLink to="/attractions" variant="green" className="px-6 py-3.5">
-                  Аттракционы
-                  <ArrowUpRight className="size-4" />
-                </ChipLink>
-              </div>
+          <div className="max-w-[860px]">
+            <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="flex items-center gap-1.5 border border-cream/30 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-cream/80">
+                <MapPin className="size-3 text-park-red" />
+                Пенза
+              </span>
+              <span className="eyebrow text-cream/65">Ул. Карла Маркса, 1</span>
+              <span className="hidden h-1 w-1 rounded-full bg-cream/40 sm:block" />
+              <span className="eyebrow text-cream/65">Основан в 1821 году</span>
             </div>
 
-            <a
-              href="/events"
-              className="group relative hidden size-36 shrink-0 place-items-center rounded-full border border-cream/25 text-cream/80 transition-colors hover:border-cream/60 xl:grid"
-              aria-label="Смотреть афишу"
-            >
-              <svg viewBox="0 0 120 120" className="animate-spin-slow absolute inset-0 size-full">
-                <defs>
-                  <path id="hero-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
-                </defs>
-                <text className="fill-current font-mono text-[9px] uppercase tracking-[0.24em]">
-                  <textPath href="#hero-circle">Смотреть афишу · Парк Белинского ·</textPath>
-                </text>
-              </svg>
-              <span className="grid size-12 place-items-center rounded-full border border-cream/30 transition-all duration-500 group-hover:border-park-red group-hover:bg-park-red">
-                <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:rotate-45" />
-              </span>
-            </a>
+            <h1 className="display text-[clamp(2.2rem,7vw,4.9rem)] leading-[0.98]">
+              <SplitText as="span" text="Парк" className="block" delay={120} stagger={70} />
+              <SplitText as="span" text="Белинского" className="block text-cream" delay={220} stagger={55} />
+            </h1>
+
+            <p className="mt-7 max-w-[700px] text-[1.0625rem] leading-relaxed text-cream/80 sm:text-[1.1875rem]">
+              Цифровое продолжение обновлённого парка: афиша событий, интерактивная карта, каталог
+              аттракционов с планировщиком и история пространства.
+            </p>
+
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ChipLink to="/map" variant="outline-cream" className="px-6 py-3.5">
+                Интерактивная карта
+                <ArrowUpRight className="size-4" />
+              </ChipLink>
+              <ChipLink to="/attractions" variant="green" className="px-6 py-3.5">
+                Аттракционы
+                <ArrowUpRight className="size-4" />
+              </ChipLink>
+            </div>
           </div>
 
-          <div className="mt-12 flex items-center justify-between border-t border-cream/15 pt-4">
+          <div className="mt-12 flex items-center border-t border-cream/15 pt-4">
             <span className="eyebrow flex items-center gap-2 text-cream/50">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-park-green opacity-70" />
@@ -187,13 +159,6 @@ export function Hero() {
               </span>
               Парк открыт · 10:00–19:00
             </span>
-            <span className="hidden font-mono text-[0.625rem] uppercase tracking-[0.2em] text-cream/40 sm:block">
-              53.1959° N · 45.0000° E
-            </span>
-            <a href="#stats" className="eyebrow flex items-center gap-2 text-cream/50 transition-colors hover:text-cream">
-              Листайте
-              <span className="h-px w-8 bg-current" />
-            </a>
           </div>
         </Container>
       </div>
