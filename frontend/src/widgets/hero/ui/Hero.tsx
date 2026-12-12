@@ -112,7 +112,7 @@ export function Hero() {
         <div
           ref={wheelRef}
           aria-hidden
-          className="fw-wheel pointer-events-none absolute bottom-0 right-0 z-[2] w-[560px] translate-x-1/2 translate-y-[53.333%] text-cream opacity-30 sm:w-[720px] sm:opacity-40 lg:w-[860px] lg:opacity-70 xl:w-[980px] xl:opacity-100"
+          className="fw-wheel pointer-events-none absolute bottom-0 right-0 z-[2] w-[640px] translate-x-1/2 translate-y-[53.333%] text-cream opacity-30 sm:w-[840px] sm:opacity-40 lg:w-[1000px] lg:opacity-70 xl:w-[1120px] xl:opacity-100"
         >
           <FerrisWheel className="h-auto w-full drop-shadow-[0_0_30px_rgba(245,239,227,0.14)]" />
         </div>
@@ -151,7 +151,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="mt-12 flex items-center justify-between border-t border-cream/15 pt-4">
+          <div className="mt-12 flex items-center border-t border-cream/15 pt-4">
             <span className="eyebrow flex items-center gap-2 text-cream/50">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-park-green opacity-70" />
@@ -159,10 +159,6 @@ export function Hero() {
               </span>
               Парк открыт · 10:00–19:00
             </span>
-            <a href="#stats" className="eyebrow flex items-center gap-2 text-cream/50 transition-colors hover:text-cream">
-              Листайте
-              <span className="h-px w-8 bg-current" />
-            </a>
           </div>
         </Container>
       </div>
