@@ -1,29 +1,26 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 
-import { navPrimary, navUtility } from '@/shared/content/site';
 import { useEscape, useLockBodyScroll } from '@/shared/lib/useOverlay';
-import { MenuIcon, Search } from '@/shared/ui/icons';
-import { Logo } from '@/shared/ui/logo';
-
 import { MegaMenu } from './MegaMenu';
+
+const navItems = [
+  { label: 'О парке', to: '/about', hasChevron: true },
+  { label: 'Афиша', to: '/events' },
+  { label: 'Новости', to: '/news' },
+  { label: 'Карта', to: '/map' },
+  { label: 'Аттракционы', to: '/attractions' },
+  { label: 'Карта гостя', to: '/guest-card' },
+];
 
 export function Header() {
   const location = useLocation();
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [largeType, setLargeType] = useState(() => window.localStorage.getItem('park-large-type') === '1');
 
-  const isHome = location.pathname === '/';
-  const onDark = isHome && !scrolled;
-  const solid = !isHome || scrolled;
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    setMenuOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('large-type', largeType);
@@ -39,91 +36,86 @@ export function Header() {
     window.localStorage.setItem('park-large-type', next ? '1' : '0');
   };
 
-  const linkTone = onDark
-    ? 'text-cream/75 hover:text-cream'
-    : 'text-ink/65 hover:text-ink';
-
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          solid ? 'border-b border-ink/10 bg-cream/92 backdrop-blur-md' : 'border-b border-transparent'
-        } ${onDark ? 'text-cream' : 'text-ink'}`}
-      >
-        <div
-          className={`mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 transition-all duration-500 sm:px-8 lg:px-10 xl:px-[100px] ${
-            solid ? 'py-2.5' : 'py-4 lg:py-5'
-          }`}
-        >
-          <Logo tone={onDark ? 'light' : 'dark'} />
+      <header className="site-header">
+        <div className="site-header__inner">
+          <NavLink to="/" className="site-header__logo" aria-label="Парк Белинского — на главную">
+            <svg className="site-header__logo-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="24" cy="21" r="15" />
+              <circle cx="24" cy="21" r="9" />
+              <circle cx="24" cy="21" r="2.5" />
+              <line x1="24" y1="6" x2="24" y2="36" />
+              <line x1="9" y1="21" x2="39" y2="21" />
+              <line x1="13.4" y1="10.4" x2="34.6" y2="31.6" />
+              <line x1="34.6" y1="10.4" x2="13.4" y2="31.6" />
+              <path d="M13 43L24 21L35 43" />
+              <line x1="10" y1="43" x2="38" y2="43" />
+            </svg>
+            <div className="site-header__logo-divider" />
+            <div className="site-header__logo-text">Парк Белинского</div>
+          </NavLink>
 
-          <div className="flex items-center gap-3 lg:gap-6">
-            <nav className="hidden items-center gap-5 xl:flex" aria-label="Основная навигация">
-              {navPrimary.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  className={({ isActive }) =>
-                    `eyebrow link-underline pb-1 transition-colors ${isActive ? (onDark ? 'text-cream' : 'text-park-red') : linkTone}`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ))}
-            </nav>
+          <nav className="site-header__nav" aria-label="Основная навигация">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) => `site-header__nav-link${isActive ? ' is-active' : ''}`}
+              >
+                <span>{item.label}</span>
+                {item.hasChevron && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                )}
+              </NavLink>
+            ))}
+          </nav>
 
-            <span className={`hidden h-8 w-px xl:block ${onDark ? 'bg-cream/20' : 'bg-ink/15'}`} />
-
-            <div className={`hidden flex-col items-end gap-1 xl:flex ${linkTone}`}>
-              <div className="flex items-center gap-4">
-                {navUtility.map((link) => (
-                  <NavLink key={link.to} to={link.to} className="label link-underline transition-colors">
-                    {link.label}
-                  </NavLink>
-                ))}
-                <button
-                  type="button"
-                  onClick={toggleLargeType}
-                  aria-pressed={largeType}
-                  className={`label flex items-center gap-1.5 transition-colors ${
-                    largeType ? 'text-park-red' : ''
-                  }`}
-                  title="Увеличить шрифт"
-                >
-                  <span className={`size-1.5 rounded-full ${largeType ? 'bg-park-red' : 'bg-current opacity-40'}`} />
-                  Аа (для слабовидящих)
-                </button>
-              </div>
-              <div className="flex items-center gap-4">
-                <button type="button" onClick={() => setMenuOpen(true)} className="label flex items-center gap-1.5 transition-colors hover:text-park-red">
-                  <Search className="size-3" />
-                  Поиск
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen(true)} className="label flex items-center gap-1.5 transition-colors hover:text-park-red"
-                >
-                  Меню
-                  <MenuIcon className="size-3.5" />
-                </button>
-              </div>
-            </div>
-
+          <div className="site-header__actions">
+            <div className="site-header__divider" />
             <button
               type="button"
+              className="site-header__icon-btn"
+              aria-label="Открыть поиск"
               onClick={() => setMenuOpen(true)}
-              aria-label="Открыть меню"
-              className="grid size-10 place-items-center border border-current/25 transition-colors hover:border-park-red hover:text-park-red xl:hidden"
             >
-              <Search className="size-4" />
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
             </button>
+
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
-              className="flex h-10 items-center gap-2 border border-current/25 px-3.5 transition-colors hover:border-park-red hover:text-park-red xl:hidden"
+              className={`site-header__menu-btn${menuOpen ? ' is-active' : ''}`}
+              aria-expanded={menuOpen}
+              aria-label="Открыть меню"
+              onClick={() => setMenuOpen((v) => !v)}
             >
-              <span className="eyebrow hidden sm:inline">Меню</span>
-              <MenuIcon className="size-4" />
+              <span>Меню</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <line x1="4" y1="9" x2="20" y2="9" />
+                <line x1="4" y1="15" x2="20" y2="15" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              className={`site-header__icon-btn site-header__a11y-btn${largeType ? ' is-active' : ''}`}
+              aria-label="Версия для слабовидящих"
+              aria-pressed={largeType}
+              title="Версия для слабовидящих"
+              onClick={toggleLargeType}
+            >
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="6.5" cy="14" r="4" />
+                <circle cx="17.5" cy="14" r="4" />
+                <path d="M10.5 14h3" />
+                <path d="M2.5 14L4 8" />
+                <path d="M21.5 14L20 8" />
+              </svg>
             </button>
           </div>
         </div>
